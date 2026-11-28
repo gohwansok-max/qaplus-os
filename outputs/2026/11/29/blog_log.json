@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-11-29",
+    "topic": "열교환기의 종류",
+    "title": "식품공장 열교환기 3대 종류 완벽 비교: 판형·관형·긁힘표면형 선택법과 살균 CCP 양압 차압 관리 노하우",
+    "file": "outputs/2026/11/29/[블로그최종]_열교환기의_종류.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "1431369146870041436",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
