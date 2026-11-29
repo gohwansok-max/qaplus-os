@@ -492,11 +492,14 @@
       "uploaded_at_kst": "2026-11-29T06:20:43+09:00"
     },
     "2026-11-30": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "46311279298",
+      "video_id": "COwvvVBUyh8",
+      "url": "https://youtube.com/shorts/COwvvVBUyh8",
       "topic": "자석봉의 용도와 원리",
-      "reserved_at_kst": "2026-11-30T06:20:28+09:00"
+      "title": "[HACCP 실무] 자석봉의 용도와 원리 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-11-30T06:20:28+09:00"
     }
   }
 }
