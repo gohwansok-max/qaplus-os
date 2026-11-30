@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-01",
+    "topic": "제어밸브의 작동 원리",
+    "title": "[공정설비 기초] 제어밸브(Control Valve) 작동 원리와 살균기 온도 헌팅 현장 트러블슈팅 가이드",
+    "file": "outputs/2026/12/01/[블로그최종]_제어밸브의_작동_원리.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "5876810871897841473",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
