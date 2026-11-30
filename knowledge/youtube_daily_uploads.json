@@ -502,11 +502,14 @@
       "uploaded_at_kst": "2026-11-30T06:20:28+09:00"
     },
     "2026-12-01": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "46515105040",
+      "video_id": "AxKMSSNzpCU",
+      "url": "https://youtube.com/shorts/AxKMSSNzpCU",
       "topic": "UHT살균기와 판형열교환기 혼합성 시스템",
-      "reserved_at_kst": "2026-12-01T06:21:34+09:00"
+      "title": "[HACCP CCP 관리] UHT살균기와 판형열교환기 혼합성 시스템 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-01T06:21:34+09:00"
     }
   }
 }
