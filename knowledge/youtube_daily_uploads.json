@@ -512,11 +512,14 @@
       "uploaded_at_kst": "2026-12-01T06:21:34+09:00"
     },
     "2026-12-02": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "46747142532",
+      "video_id": "_xsUgliAWIY",
+      "url": "https://youtube.com/shorts/_xsUgliAWIY",
       "topic": "AUDIT의 이해",
-      "reserved_at_kst": "2026-12-02T06:20:53+09:00"
+      "title": "[HACCP 실무] AUDIT의 이해 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-02T06:20:53+09:00"
     }
   }
 }
