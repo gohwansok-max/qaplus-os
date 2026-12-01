@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-02",
+    "topic": "압력용기의 이해",
+    "title": "식품공장 레토르트·자켓솥 압력용기 검사 대상 총정리: 산안법·에너지공단 구분과 HACCP 살균 관리 실무",
+    "file": "outputs/2026/12/02/[블로그최종]_압력용기의_이해.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "8596314533373361558",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
