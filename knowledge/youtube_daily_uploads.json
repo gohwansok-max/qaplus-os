@@ -520,6 +520,13 @@
       "title": "[HACCP 실무] AUDIT의 이해 | 큐에이플러스",
       "privacy_status": "private",
       "uploaded_at_kst": "2026-12-02T06:20:53+09:00"
+    },
+    "2026-12-03": {
+      "status": "uploading",
+      "privacy_status": "private",
+      "run_id": "46972672588",
+      "topic": "금속검출기의 원리와 구조",
+      "reserved_at_kst": "2026-12-03T06:20:54+09:00"
     }
   }
 }
