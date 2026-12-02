@@ -522,11 +522,14 @@
       "uploaded_at_kst": "2026-12-02T06:20:53+09:00"
     },
     "2026-12-03": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "46972672588",
+      "video_id": "9edmRAq4Q2U",
+      "url": "https://youtube.com/shorts/9edmRAq4Q2U",
       "topic": "금속검출기의 원리와 구조",
-      "reserved_at_kst": "2026-12-03T06:20:54+09:00"
+      "title": "[HACCP CCP 관리] 금속검출기의 원리와 구조 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-03T06:20:54+09:00"
     }
   }
 }
