@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-03",
+    "topic": "정확도와 정밀도",
+    "title": "저울 영점만 맞추면 끝? 20년 차 QC가 정리하는 정확도와 정밀도의 결정적 차이",
+    "file": "outputs/2026/12/03/[블로그최종]_정확도와_정밀도.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "7206733822392601976",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
