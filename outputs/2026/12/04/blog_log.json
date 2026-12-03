@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-04",
+    "topic": "열교환기의 이해 완성본",
+    "title": "식품공장 열교환기 완벽 해부: PHE부터 튜브형, 살균 CCP 차압 관리와 트러블슈팅 A to Z",
+    "file": "outputs/2026/12/04/[블로그최종]_열교환기의_이해_완성본.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "1252976575945585503",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
