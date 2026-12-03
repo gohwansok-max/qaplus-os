@@ -530,6 +530,13 @@
       "title": "[HACCP CCP 관리] 금속검출기의 원리와 구조 | 큐에이플러스",
       "privacy_status": "private",
       "uploaded_at_kst": "2026-12-03T06:20:54+09:00"
+    },
+    "2026-12-04": {
+      "status": "uploading",
+      "privacy_status": "private",
+      "run_id": "47204984624",
+      "topic": "X RAY 이물검사기의 구조와 원리",
+      "reserved_at_kst": "2026-12-04T06:21:16+09:00"
     }
   }
 }
