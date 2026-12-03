@@ -532,11 +532,14 @@
       "uploaded_at_kst": "2026-12-03T06:20:54+09:00"
     },
     "2026-12-04": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "47204984624",
+      "video_id": "93NZdiGaCyU",
+      "url": "https://youtube.com/shorts/93NZdiGaCyU",
       "topic": "X RAY 이물검사기의 구조와 원리",
-      "reserved_at_kst": "2026-12-04T06:21:16+09:00"
+      "title": "[HACCP CCP 관리] X RAY 이물검사기의 구조와 원리 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-04T06:21:16+09:00"
     }
   }
 }
