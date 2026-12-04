@@ -542,11 +542,14 @@
       "uploaded_at_kst": "2026-12-04T06:21:16+09:00"
     },
     "2026-12-05": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "47427090699",
+      "video_id": "KUw8mkfG7bU",
+      "url": "https://youtube.com/shorts/KUw8mkfG7bU",
       "topic": "중량검출기의 구조와 원리",
-      "reserved_at_kst": "2026-12-05T06:22:16+09:00"
+      "title": "[HACCP 실무] 중량검출기의 구조와 원리 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-05T06:22:16+09:00"
     }
   }
 }
