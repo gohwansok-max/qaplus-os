@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-05",
+    "topic": "펌프의 종류",
+    "title": "원심펌프부터 로브펌프까지: 식품공장 실무자를 위한 실패 없는 위생 펌프 선정 & 트러블슈팅 가이드",
+    "file": "outputs/2026/12/05/[블로그최종]_펌프의_종류.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "6461981980901949646",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
