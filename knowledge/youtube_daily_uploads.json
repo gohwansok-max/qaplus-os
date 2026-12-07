@@ -572,11 +572,14 @@
       "uploaded_at_kst": "2026-12-07T06:21:58+09:00"
     },
     "2026-12-08": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "47921957105",
+      "video_id": "fhkvXNzBQH0",
+      "url": "https://youtube.com/shorts/fhkvXNzBQH0",
       "topic": "복합원재료 표시 이렇게 판단하세요",
-      "reserved_at_kst": "2026-12-08T07:02:08+09:00"
+      "title": "[HACCP 실무] 복합원재료 표시 이렇게 판단하세요 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-08T07:02:08+09:00"
     }
   }
 }
