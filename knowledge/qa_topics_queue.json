@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-07 22:02:04",
+  "last_run": "2026-12-08 21:21:09",
   "total_topics": 238,
   "infographic_dir": "G:\\내 드라이브\\02_유튜브_콘텐츠\\03_QA_플러스\\01) 오픈채팅방 무료 자료\\94_정기 발간 인포그래픽",
   "topics": [
@@ -1147,7 +1147,8 @@
       "filename": "141_QA+_QC없는 QA는 근거 없는 서류입니다.png",
       "infographic_path": "G:\\내 드라이브\\02_유튜브_콘텐츠\\03_QA_플러스\\01) 오픈채팅방 무료 자료\\94_정기 발간 인포그래픽\\141_QA+_QC없는 QA는 근거 없는 서류입니다.png",
       "drive_file_id": "1rZUoKAtOmBs-IlJYmElWzXvxzhyVIhMJ",
-      "status": "pending"
+      "status": "completed",
+      "rendered_file": "outputs/videos/2026-12-08_QC없는_QA는_근거_없는_서류입니다_hyperframes_shorts.mp4"
     },
     {
       "id": 142,

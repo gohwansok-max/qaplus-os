@@ -1,0 +1,92 @@
+{
+  "story_id": "20261208211926324634-e5595a98",
+  "topic": "QC없는 QA는 근거 없는 서류입니다",
+  "story_angle": "response-window",
+  "generation_mode": "claude_cli",
+  "renderer": "remotion",
+  "script_fingerprint": "64d87ac22cd2875518b25bc5e1f02dcf5ff2b31e25f40bf9442e84682cbd3c67",
+  "official_sources": [],
+  "source_count": 0,
+  "infographic_id": 141,
+  "infographic_chars": 2129,
+  "generated_at": "2026-12-08T21:19:37+00:00",
+  "review_note": "게시 전 최신 고시 원문·사업장 유효성 평가·표현 적정성을 최종 확인하세요.",
+  "script": {
+    "badge": "QC+QA",
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "CCP 이탈, 뭐부터 하시나요?",
+        "kicker": "현장 장면",
+        "headline": "CCP 이탈!\n뭐부터 하죠?",
+        "sub": "원인 추정은 그다음입니다"
+      },
+      {
+        "type": "compare",
+        "narration": "이탈을 발견하면 원인 추정보다 제품 식별과 격리가 먼저입니다. 쉽게 말하면, 의심 제품이 섞여 나가지 않게 울타리부터 치는 겁니다.",
+        "title": "이탈 직후 첫 10분",
+        "bad": {
+          "label": "흔한 실수",
+          "items": [
+            "원인부터 추정하며 시간 소모",
+            "확인 전 다음 배치 계속 투입"
+          ]
+        },
+        "good": {
+          "label": "이렇게",
+          "items": [
+            "해당 제품 식별 후 즉시 격리",
+            "마지막 정상 시점부터 범위 확인"
+          ]
+        }
+      },
+      {
+        "type": "flow",
+        "narration": "QC는 현장에서 측정하고 판정하고 즉각 시정조치를 합니다. 이탈 확인, 격리, 조치, 보고 순서로 움직이면 흐름이 놓치지 않습니다.",
+        "title": "QC의 즉각 대응 순서",
+        "steps": [
+          "이탈 확인·기록",
+          "제품 식별·격리",
+          "시정조치 실행",
+          "QA에 즉시 보고"
+        ]
+      },
+      {
+        "type": "checklist",
+        "narration": "QA는 기록으로만 판단합니다. 측정값, 로트와 수량, 보관 위치, 조치 내용이 남아 있어야 서류가 근거를 갖습니다.",
+        "title": "격리 때 꼭 남길 근거",
+        "items": [
+          "이탈 시각과 측정값",
+          "격리한 제품의 로트·수량",
+          "부적합품 표시와 보관 위치",
+          "조치자와 조치 내용"
+        ]
+      },
+      {
+        "type": "compare",
+        "narration": "QC는 지금 이 순간의 제품을 지키고, QA는 다음에도 안전하도록 근본원인과 재발방지를 설계합니다. 위계가 아니라 역할 분담입니다.",
+        "title": "QC와 QA의 역할",
+        "bad": {
+          "label": "QC 혼자",
+          "items": [
+            "판정만 하고 기록은 뒷전",
+            "조치 후 재발 원인은 방치"
+          ]
+        },
+        "good": {
+          "label": "QC + QA",
+          "items": [
+            "QC는 현장 판정과 조치",
+            "QA는 근본원인과 재발방지"
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "narration": "현장 데이터가 있어야 QA 서류도 의미가 있습니다. 구체적 기준은 최신 고시와 우리 사업장 기준서를 꼭 확인하세요.",
+        "takeaway": "이탈엔 원인보다 격리가 먼저",
+        "cta": "매일 무료 자료 · 큐에이플러스 오픈채팅"
+      }
+    ]
+  }
+}
