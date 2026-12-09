@@ -592,11 +592,14 @@
       "uploaded_at_kst": "2026-12-09T06:21:13+09:00"
     },
     "2026-12-10": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "48407355217",
+      "video_id": "lm-IyD5RmCc",
+      "url": "https://youtube.com/shorts/lm-IyD5RmCc",
       "topic": "QA QC 업무 백과사전",
-      "reserved_at_kst": "2026-12-10T06:21:28+09:00"
+      "title": "[HACCP 실무] QA QC 업무 백과사전 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-10T06:21:28+09:00"
     }
   }
 }
