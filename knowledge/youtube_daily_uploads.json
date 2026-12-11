@@ -612,11 +612,14 @@
       "uploaded_at_kst": "2026-12-11T06:21:07+09:00"
     },
     "2026-12-12": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "48877599848",
+      "video_id": "o4_oH75xiXo",
+      "url": "https://youtube.com/shorts/o4_oH75xiXo",
       "topic": "7가지 QC 도구",
-      "reserved_at_kst": "2026-12-12T06:21:44+09:00"
+      "title": "[HACCP 실무] 7가지 QC 도구 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-12T06:21:44+09:00"
     }
   }
 }
