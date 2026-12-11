@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-12",
+    "topic": "PLC란 무엇인가",
+    "title": "식품공장 품질관리자가 왜 PLC를 알아야 할까? 스마트 HACCP과 살균기 제어의 두뇌, 비전공자 실무 가이드",
+    "file": "outputs/2026/12/12/[블로그최종]_PLC란_무엇인가.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "7690310101489327729",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
