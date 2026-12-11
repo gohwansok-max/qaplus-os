@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-10 21:21:04",
+  "last_run": "2026-12-11 21:21:40",
   "total_topics": 238,
   "infographic_dir": "G:\\내 드라이브\\02_유튜브_콘텐츠\\03_QA_플러스\\01) 오픈채팅방 무료 자료\\94_정기 발간 인포그래픽",
   "topics": [
@@ -1174,7 +1174,8 @@
       "filename": "144_QA+_7가지 QC 도구.png",
       "infographic_path": "G:\\내 드라이브\\02_유튜브_콘텐츠\\03_QA_플러스\\01) 오픈채팅방 무료 자료\\94_정기 발간 인포그래픽\\144_QA+_7가지 QC 도구.png",
       "drive_file_id": "1TB-0bPhZFnwspONb5os-1j_zJLcYq7wq",
-      "status": "pending"
+      "status": "completed",
+      "rendered_file": "outputs/videos/2026-12-11_7가지_QC_도구_hyperframes_shorts.mp4"
     },
     {
       "id": 145,
