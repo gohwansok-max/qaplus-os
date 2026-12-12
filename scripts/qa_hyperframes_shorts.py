@@ -53,7 +53,7 @@ FONT_LINK = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
 
 CSS = """
 @font-face{font-family:"Pretendard Variable";font-weight:400 900;font-display:swap;
-  src:url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2");}
+  src:url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2");}
 *{box-sizing:border-box}
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#07111f;color:#f8fafc;
   font-family:__FONT__;font-feature-settings:"tnum" 1;letter-spacing:-0.01em}
@@ -61,7 +61,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#07111f
   background:radial-gradient(circle at 75% 12%,#164e63 0,#0b1c31 35%,#050b16 100%);overflow:hidden;isolation:isolate}
 #master-root:before{content:"";position:absolute;inset:0;
   background:linear-gradient(135deg,transparent 0 42%,rgba(34,211,238,.10) 42.1% 42.4%,transparent 42.5% 100%);opacity:.8}
-.scene{position:absolute;inset:0;padding:180px 78px 360px;opacity:0;visibility:hidden}
+.scene{position:absolute;inset:0;padding:300px 120px 672px;opacity:0;visibility:hidden}
 .scene-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
 .scene-bg .still{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
 .scene.has-still .scene-bg:after{content:"";position:absolute;inset:0;
@@ -73,10 +73,10 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#07111f
 .scene-inner{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center}
 .scene-no{color:#67e8f9;font-size:28px;font-weight:800;letter-spacing:.08em;margin-bottom:32px;
   font-variant-numeric:tabular-nums}
-h1{font-size:84px;line-height:1.1;letter-spacing:-0.01em;margin:0 0 48px;font-weight:800;
+h1{font-size:84px;line-height:1.1;letter-spacing:-0.01em;margin:0 0 48px;font-weight:800;max-width:760px;
   word-break:keep-all;text-shadow:0 6px 26px rgba(2,6,23,.55)}
 .stat-value{font-size:104px;font-weight:800;color:#67e8f9;margin:0 0 14px;line-height:1;font-variant-numeric:tabular-nums}
-.sub,.scene p.sub{font-size:34px;line-height:1.45;color:#dbe7f3;margin:0;max-width:860px;font-weight:500;word-break:keep-all}
+.sub,.scene p.sub{font-size:34px;line-height:1.45;color:#dbe7f3;margin:0;max-width:760px;font-weight:500;word-break:keep-all}
 .accent-line{width:180px;height:8px;border-radius:8px;background:#22d3ee;margin:-16px 0 38px;box-shadow:0 0 30px #22d3ee}
 .flow,.checklist,.compare{display:flex;flex-direction:column;gap:20px}
 .flow-step,.checklist li,.bad,.good{border:1px solid rgba(148,163,184,.28);background:rgba(9,17,31,.78);
@@ -90,18 +90,18 @@ ul{list-style:none;padding:0;margin:0}
 .bad,.good{padding:28px 32px}
 .bad{border-color:rgba(251,113,133,.55)}
 .good{border-color:rgba(45,212,191,.65)}
-small{display:block;font-size:26px;font-weight:800;margin-bottom:18px;color:#fda4af}
+small{display:block;font-size:28px;font-weight:800;margin-bottom:18px;color:#fda4af}
 .good small{color:#5eead4}
 .bad li,.good li{font-size:33px;line-height:1.4;margin:10px 0}
 .good .dot{background:#5eead4;box-shadow:0 0 20px #5eead4}
-#brand{position:absolute;z-index:5;top:64px;left:78px;font-size:25px;letter-spacing:.08em;color:#a5f3fc;font-weight:800}
+#brand{position:absolute;z-index:5;top:120px;left:120px;font-size:28px;letter-spacing:.08em;color:#a5f3fc;font-weight:800}
 #progress{position:absolute;z-index:7;left:78px;right:78px;bottom:78px;height:8px;background:rgba(148,163,184,.25);border-radius:8px}
 #progress i{display:block;height:100%;width:20%;background:#22d3ee;border-radius:8px;box-shadow:0 0 18px #22d3ee}
 hf-audio-group{display:none !important}
 /* ── P0 키네틱 자막: 하단 1/3, 최대 2줄, 어절 강조 ── */
-.caption{position:absolute;z-index:4;left:60px;right:60px;bottom:150px;height:196px;
+.caption{position:absolute;z-index:4;left:120px;right:120px;bottom:672px;height:196px;
   display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
-.cap-row{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:960px;
+.cap-row{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:760px;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
   text-align:center;font-size:60px;line-height:1.34;font-weight:800;letter-spacing:-0.01em;
   color:#f8fafc;text-shadow:0 4px 18px rgba(2,6,23,.92),0 0 2px rgba(2,6,23,.95);opacity:0;word-break:keep-all}
@@ -306,10 +306,10 @@ def write_html(
         f"<style>{CSS.replace('__FONT__', FONT_STACK)}</style></head><body>"
         f'<div id="master-root" data-composition-id="master" data-width="1080" data-height="1920" '
         f'data-start="0" data-duration="{total:.3f}">'
-        '<div id="brand">QA+ / FOOD QUALITY PRACTICE</div>'
+        '<div id="brand" data-layout-allow-safe-zone>QA+ / FOOD QUALITY PRACTICE</div>'
         f"{sections}{audio_markup}"
         + (f'<div id="grain" style="background-image:url(assets/{_esc(grain)})"></div>' if grain else "")
-        + '<div id="progress"><i></i></div>'
+        + '<div id="progress" data-layout-allow-safe-zone><i></i></div>'
         + "<script>window.__timelines=window.__timelines||{};window.__timelines.master=gsap.timeline({paused:true});</script>"
         "</div>\n<script>" + JS.replace("__FPS__", str(FPS)) + "</script></body></html>"
     )
@@ -413,9 +413,12 @@ def build_hyperframes_short(topic: str, topic_id: int | None = None) -> dict:
         grain = grain_path.name
 
     bgm = sfx = None
+    total_sec = sum(float(x["duration"]) for x in scenes)
     assets = aud.ensure_audio_assets()
     if assets.get("bgm"):
-        shutil.copyfile(assets["bgm"], ASSET_DIR / f"{run_name}_bgm.wav")
+        staged_bgm = ASSET_DIR / f"{run_name}_bgm.wav"
+        if not aud.prepare_bgm(assets["bgm"], staged_bgm, total_sec):
+            shutil.copyfile(assets["bgm"], staged_bgm)
         bgm = f"assets/{run_name}_bgm.wav"
     sfx_paths = {}
     if assets.get("whoosh"):
