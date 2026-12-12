@@ -101,6 +101,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install pillow edge-tts requests ddgs
 
+      - name: 오늘의 팩트시트 수집 (식약처 회수 I0490 · 고시 · HACCP 공지 → 대본 근거)
+        continue-on-error: true
+        env:
+          FOODSAFETY_API_KEY: ${{ secrets.FOODSAFETY_API_KEY }}
+          MFDS_API_KEY: ${{ secrets.FOODSAFETY_API_KEY }}
+        run: |
+          python scripts/qa_fact_sheet.py --from-queue || echo "::warning::팩트시트 수집 실패 — 기존 근거 경로로 진행"
+
       - name: 텔레그램 시크릿 사전 점검
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -158,6 +166,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           QA_RENDERER: hyperframes
           QA_LLM_PROVIDERS: claude_cli
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          QA_TTS: gemini
+          QA_TTS_MODEL: gemini-3.8-flash-tts
+          QA_STILLS: '1'
+          GEMINI_IMAGE_MODEL: gemini-3.1-flash-image
+          QA_STILLS_MAX: '6'
+          QA_CAPTION_CHARS: '18'
+          QA_RENDER_CRF: '16'
+          QA_RENDER_MAX_BITRATE: 8M
+          QA_SCRIPT_V2_STRICT: '0'
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           CHEAPAI_API_KEY: ${{ secrets.CHIPSUB_API }}
           CHEAPAI_BASE_URL: https://api.cheapai.im/v1
@@ -216,7 +234,7 @@ jobs:
           fi
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add outputs/videos/ outputs/metadata/ knowledge/qa_topics_queue.json outputs/frames/ outputs/audio/ || true
+          git add outputs/videos/ outputs/metadata/ knowledge/qa_topics_queue.json knowledge/fact_sheets/ outputs/frames/ outputs/audio/ || true
           if git status --porcelain | grep -q .; then
             git commit -m "chore(auto): 일일 큐에이플러스 숏츠 영상 자동 렌더링 완료"
             pushed=false
