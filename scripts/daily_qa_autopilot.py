@@ -1490,6 +1490,20 @@ def run_daily_autopilot(custom_topic=None):
             else:
                 scenes = generate_dynamic_scenes_for_custom_topic(topic_name)
 
+    # P2: 오늘 주제 기준 팩트시트를 먼저 모은다(실패해도 영상 제작은 계속 — v1 근거 경로로 폴백).
+    if os.environ.get("QA_FACT_SHEET", "1") != "0":
+        try:
+            import qa_fact_sheet
+            seed = qa_fact_sheet.match_seed(topic_name) or topic_name[:20]
+            sheet = qa_fact_sheet.build_fact_sheet(seed)
+            if sheet:
+                path = qa_fact_sheet.write_fact_sheet(sheet)
+                print(f"  ✓ [팩트시트] {sheet['pack_id']} · 팩트 {len(sheet['items'])}건 → {path.name}")
+            else:
+                print("  [팩트시트] 쓸 만한 팩트 3건을 모으지 못함 — v1 근거로 대본을 씁니다")
+        except Exception as exc:  # noqa: BLE001 - 수집 실패는 방송을 멈추지 않는다
+            print(f"  [팩트시트] 수집 건너킴: {type(exc).__name__}: {str(exc)[:120]}")
+
     if USE_HYPERFRAMES:
         # HyperFrames HTML/GSAP 렌더 — 기존 공식근거 대본·Edge-TTS·Telegram 흐름 재사용
         from qa_hyperframes_shorts import build_hyperframes_short
