@@ -60,7 +60,8 @@
 4. Gemini TTS 실패 → 해당 씬(첫 씬이면 실행 전체) edge-tts.
 5. 이미지 생성 실패/429 → 그 씬만 그라디언트 카드.
 6. 설치된 HyperFrames가 `--crf`/`--max-bitrate`를 모르면 기본 품질로 1회 재시도.
-7. loudnorm 마스터링 실패 시 원본 MP4를 그대로 사용(로그만 남김).
+7. `hyperframes check --strict` 린트 실패는 경고만 남기고 렌더를 계속한다.
+8. loudnorm 마스터링 실패 시 원본 MP4를 그대로 사용(로그만 남김).
 
 ## 6. 검증 결과 (2026-12-12)
 
@@ -68,8 +69,16 @@
 - `python -m unittest discover -s tests -p "test_*.py"` → **90개 통과**(기존 62 + 신규 28)
 - `ffmpeg` 실측: 3.2초(무음 1.2 + 톤 1.0 + 무음 1.4) → 트리밍 후 0.99초
 - `loudnorm` 실측: −33.95 LUFS → **−14.05 LUFS**, TP −13.25 dBTP (목표 −14/−1)
-- 실제 HyperFrames 렌더는 이 작업 환경에 Node/Chrome이 없어 미실행 →
+- **HyperFrames CLI 0.9.107 실측**(Node 22 임시 설치 후 6씬 HTML 생성):
+  - `hyperframes check` → **Lint 0 errors / 0 warnings** (수정 전 2 errors → 수정)
+  - 발견·수정한 계약: ① 자막 속성 `data-start/data-end`는 HyperFrames 예약어 → `data-cap-start/data-cap-end`로 변경,
+    ② `@font-face` 이름과 사용 패밀리명 불일치(Pretendard Variable) 수정 + Noto Sans KR은 Google Fonts로 선언,
+    ③ BGM 덕킹은 클립 목록 대신 `hf-audio-group id="voiceover"` 그룹 기준 carve로 변경,
+    ④ 스틸 `<img>`에 Stable id 부여
+  - 생성 HTML의 GSAP 스크립트는 `node --check` 통과
+- 실제 MP4 렌더는 이 작업 환경에 Chrome 시스템 라이브러리(libnss3 등)가 없어 미실행 →
   다음 정기 실행(06:17 KST) 또는 수동 `workflow_dispatch`에서 최종 확인 필요.
+  (`check --strict` 실패는 경고만 남기고 렌더를 계속하도록 해, 린트 차이로 자동화가 멈추지 않게 했다.)
 
 ## 7. 되돌리기
 

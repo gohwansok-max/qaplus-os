@@ -99,7 +99,9 @@ class HtmlTests(unittest.TestCase):
         attr = text.split('data-fx-carve="', 1)[1].split('"', 1)[0]
         carve = json.loads(html_mod.unescape(attr))
         self.assertTrue(carve["enabled"])
-        self.assertEqual(carve["sources"], ["audio-scene-1", "audio-scene-2"])
+        self.assertEqual(carve["sources"], ["voiceover"])
+        self.assertIn('<hf-audio-group id="voiceover"', text)
+        self.assertIn('data-audio-group="voiceover"', text)
 
     def test_render_command_has_p0_flags(self):
         cmd = hf.render_command(Path("out.mp4"))
