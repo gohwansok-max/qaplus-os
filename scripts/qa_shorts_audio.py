@@ -253,23 +253,42 @@ def ensure_audio_assets(audio_dir: str | Path | None = None) -> dict[str, Path |
     return {k: (v if v.exists() and v.stat().st_size >= 1024 else None) for k, v in files.items()}
 
 
-def prepare_bgm(src: str | Path, dst: str | Path, duration: float) -> Path | None:
-    """BGM 루프를 영상 길이에 맞춰 늘인다(60초 루프가 짧은 영상에서 끊기는 문제 방지).
+def prepare_bgm(src: str | Path, dst: str | Path, duration: float,
+                target_lufs: float = -30.0) -> Path | None:
+    """BGM 루프를 영상 길이에 맞춰 늘리고, 음성 아래에서 들릴 수준으로 음량을 맞춘다.
 
-    HyperFrames는 `data-duration`보다 미디어가 짧으면 슬롯을 미디어 길이로 줄이기 때문에,
-    영상 길이와 같은 길이의 트랙을 미리 만들어 둔다.
+    HyperFrames는 `data-duration`보다 미디어가 짧으면 슬롯을 미디어 길이로 줄이므로
+    영상 길이만큼 늘린 트랙을 만들고, 측정 음량을 `target_lufs`(기본 −30 LUFS)에 맞춘다.
+    이렇게 해야 `data-volume`이 도구 버전과 무관하게 예측 가능해진다.
     """
     src, dst = Path(src), Path(dst)
     if not src.exists() or duration <= 0:
         return None
-    res = _run([
-        "ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(src),
-        "-t", f"{float(duration):.3f}", "-ar", "48000", "-ac", "2",
-        "-c:a", "pcm_s16le", str(dst),
-    ], timeout=180)
+    with tempfile.TemporaryDirectory(dir=str(dst.parent)) as tmpdir:
+        looped = Path(tmpdir) / "looped.wav"
+        res = _run([
+            "ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(src),
+            "-t", f"{float(duration):.3f}", "-ar", "48000", "-ac", "2",
+            "-c:a", "pcm_s16le", str(looped),
+        ], timeout=180)
+        if res.returncode != 0 or not looped.exists():
+            print(f"  [오디오] BGM 연장 실패 — 원본 사용: {(res.stderr or '').strip()[:120]}")
+            return None
+        measured = measure_loudness(looped)
+        try:
+            gain = float(target_lufs) - float(measured["input_i"]) if measured else 0.0
+        except (KeyError, TypeError, ValueError):
+            gain = 0.0
+        gain = max(-24.0, min(18.0, gain))
+        res = _run([
+            "ffmpeg", "-y", "-v", "error", "-i", str(looped),
+            "-af", f"volume={gain:.1f}dB", "-ar", "48000", "-ac", "2",
+            "-c:a", "pcm_s16le", str(dst),
+        ], timeout=180)
     if res.returncode != 0 or not dst.exists() or dst.stat().st_size < 2048:
-        print(f"  [오디오] BGM 연장 실패 — 원본 사용: {(res.stderr or '').strip()[:120]}")
+        print(f"  [오디오] BGM 음량 보정 실패 — 원본 사용: {(res.stderr or '').strip()[:120]}")
         return None
+    print(f"  [오디오] BGM {duration:.1f}s · 음량 {target_lufs:+.0f} LUFS 목표(gain {gain:+.1f}dB)")
     return dst
 
 
