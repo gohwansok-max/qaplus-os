@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import asyncio
 import datetime as dt
+import difflib
 import hashlib
 import json
 import os
@@ -26,7 +27,10 @@ from typing import Any
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import qa_fact_sheet as fact_sheet  # noqa: E402
+import qa_shorts_audio as aud  # noqa: E402
 import qa_story_engine as eng  # noqa: E402
+import qa_tts_gemini  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 PROJ = BASE_DIR / "qa-shorts"
@@ -38,6 +42,7 @@ VOICE = os.environ.get("QA_TTS_VOICE", "ko-KR-InJoonNeural")
 MIN_SEC, MAX_SEC = 40.0, 60.0
 SCENE_TYPES = {"hook", "stat", "flow", "compare", "checklist", "outro"}
 CTA = "매일 무료 자료 · 큐에이플러스 오픈채팅"
+SCENE_GAP = aud.SCENE_GAP_SEC  # 씬 사이 여백 0.15초
 
 SYSTEM_PROMPT = """당신은 식품 품질관리 20년 차 실무자의 목소리로 쓰는 쇼츠 작가입니다. 대상은 식품회사 신입·주니어 QA/QC와 HACCP·FSSC 22000 준비 담당자입니다.
 9:16 모션그래픽 쇼츠 1편(낭독 40~55초)의 씬 JSON을 작성합니다.
@@ -73,6 +78,46 @@ outro:     {"type":"outro","takeaway":"오늘의 한 줄 결론 30자 이내","n
 반드시 JSON 객체 하나만 반환: {"badge":"상단 배지 8자 이내","scenes":[...]}  (마크다운·설명 금지)"""
 
 
+# ───────────────────────── 대본 프롬프트 v2 (팩트시트 인용 강제) ─────────────────────────
+SYSTEM_PROMPT_V2 = """당신은 식품 품질관리 20년 차 실무자입니다. 시청자는 식품회사 신입·주니어 QA/QC와
+HACCP·FSSC 22000 담당자입니다. 9:16 쇼츠 1편(낭독 40~55초)의 씬 JSON을 씁니다.
+
+[가장 중요한 원칙]
+- 시청자가 "오늘 회사에서 바로 써먹을 수 있는 것" 하나를 남기고 나가야 합니다.
+- 모든 씬은 아래 '팩트시트'의 fact_id를 1개 이상 인용해야 합니다. 인용 없는 씬은 무효입니다.
+- 낭독문에는 구체 요소가 최소 3개 들어가야 합니다:
+  ① 숫자(수치·기한·횟수·시간) ② 문서·조항 이름 ③ 현장에서 실제로 보이는 장면
+  (예: "일지에 시각만 적혀 있고 판정 칸이 빈 경우").
+- 팩트시트에 없는 법령 조항·수치·기준은 쓰지 마세요. 근거가 없으면 그 주장 자체를 빼세요.
+- 팩트시트의 quote·문서번호·수치는 그대로 인용하고, 임의로 바꾸거나 반올림하지 마세요.
+
+[금지 — 아래 표현이 들어가면 검증에서 탈락]
+- "중요합니다", "확인하세요", "철저히 관리해야 합니다", "기본을 지켜야", "꼼꼼히" 같은 일반론.
+  (마지막 outro 씬의 '최신 고시 확인' 안내 1회만 허용)
+- "100%", "무조건", "완벽", "보장", "지적 0건" 등 보장·공포 표현
+- 특정 회수 업체·제품명 식별 (사례는 "A사" 또는 업종으로 지칭)
+
+[구성]
+- 첫 3초(hook): 숫자·기한·사례 중 하나로 시작. 질문형이어도 숫자를 포함할 것.
+  예: "이번 달 표시기준 위반 18건 중 9건이 같은 항목입니다."
+- 가운데 4~5씬: stat / flow / compare / checklist 중 3종 이상. 각 씬은 fact_id 1개 이상.
+- 마지막 씬(outro): 오늘 할 일 1개(체크리스트 1줄) + 최신 고시·사업장 기준 확인 안내.
+- 화면 텍스트는 낭독문을 복사하지 말고, 낭독문의 '숫자·결론'만 뽑아 짧게.
+- 씬마다 narration 1~2문장 28~85자, 전체 260~340자, hook 첫 narration은 30자 이내.
+- headline은 줄당 12자 이내(\\n으로 2줄), 항목 문구 22자 이내.
+
+[씬 스키마 — fact_ids 필수]
+hook:      {"type":"hook","kicker":"...","headline":"...","sub":"...","narration":"...","fact_ids":["F1"]}
+stat:      {"type":"stat","label":"...","value":"...","caption":"...","note":"출처명","narration":"...","fact_ids":["F2"]}
+flow:      {"type":"flow","title":"...","steps":["..."],"narration":"...","fact_ids":["F3"]}
+compare:   {"type":"compare","title":"...","bad":{"label":"현장에서 흔한 실수","items":["..."]},
+            "good":{"label":"이렇게","items":["..."]},"narration":"...","fact_ids":["F1"]}
+checklist: {"type":"checklist","title":"...","items":["..."],"narration":"...","fact_ids":["F4"]}
+outro:     {"type":"outro","takeaway":"...","narration":"...","fact_ids":["F1"]}
+
+JSON 객체 하나만 반환: {"badge":"...","scenes":[...],"cited_facts":["F1","F2","F3"]}"""
+
+
 # ───────────────────────── 인포그래픽 본문(1차 자료) ─────────────────────────
 INFOGRAPHIC_FILE = BASE_DIR / "knowledge" / "infographic_texts.json"
 INFOGRAPHIC_MAX_CHARS = 5500
@@ -104,15 +149,18 @@ def load_infographic(topic: str, topic_id: int | None = None) -> dict | None:
 
 
 # ───────────────────────── LLM 공급자 ─────────────────────────
-def _user_prompt(topic: str, angle: dict, sources: list, avoid: list[str], info: dict | None = None) -> str:
+def _user_prompt(topic: str, angle: dict, sources: list, avoid: list[str], info: dict | None = None,
+                 sheet: dict | None = None) -> str:
     info_block = (
         f"\n\n대표 인포그래픽 본문 (OCR, 파일: {info['title']}):\n{info['text']}" if info else
         "\n\n대표 인포그래픽 본문: 없음 (공식 출처 문맥만 근거로 사용)"
     )
+    fact_block = f"\n\n{fact_sheet.fact_context(sheet)}" if sheet else ""
     return (
         f"주제: {topic}\n이번 앵글: {angle['id']} — {angle['opening'].format(topic=topic)}\n"
         f"피해야 할 최근 주제: {', '.join(avoid) if avoid else '없음'}\n"
-        f"오늘 날짜: {dt.date.today().isoformat()}\n\n공식 출처 문맥:\n{eng._source_context(sources)}{info_block}"
+        f"오늘 날짜: {aud.kst_date_str()}\n"
+        f"{fact_block}\n\n공식 출처 문맥:\n{eng._source_context(sources)}{info_block}"
     )
 
 
@@ -187,8 +235,55 @@ def _list(v: Any, lo: int, hi: int, n: int) -> list[str] | None:
     return items[:hi] if len(items) >= lo else None
 
 
-def validate_script(raw: Any, sources: list, extra_source_text: str = "", diagnostics: list[str] | None = None) -> dict | None:
-    """스키마·분량·금지표현·수치 근거를 검사하고 정규화한다. 실패 사유는 코드로만 기록한다."""
+#: 대본 v2에서 반복을 막는 일반론 문구
+CLICHE_PATTERN = re.compile(r"중요합니다|확인하세요|철저히|꼼꼼히|기본을")
+#: 기준·측정값 성격의 단위(법적 수치). 대본에서 인용 팩트에 있는지 반드시 확인한다.
+#: 건·회·년 같은 집계 단위는 문장 프레이밍에도 쓰이므로 검사 대상에서 뺀다.
+_UNIT_NUMBER = re.compile(
+    r"\d+(?:[.,]\d+)?\s*(?:℃|°C|%|mm|cm|mg|kg|g|mL|L|CFU|log|ppm|ppb)"
+)
+
+
+def _fact_items(facts: Any) -> list[dict]:
+    if not facts:
+        return []
+    if isinstance(facts, dict):
+        items = facts.get("items")
+        return [f for f in items if isinstance(f, dict)] if isinstance(items, list) else []
+    if isinstance(facts, list):
+        return [f for f in facts if isinstance(f, dict)]
+    return []
+
+
+def _fact_text(fact: dict) -> str:
+    parts = [str(fact.get("title", "")), str(fact.get("quote", "")),
+             str(fact.get("doc_no", "")), str(fact.get("effective_date", "")),
+             str(fact.get("why_it_matters", "")), str(fact.get("check_point", ""))]
+    for number in fact.get("numbers") or []:
+        if isinstance(number, dict):
+            parts.append(f"{number.get('value', '')}{number.get('unit', '')}")
+    return " ".join(p for p in parts if p)
+
+
+def _unit_numbers(text: str) -> list[str]:
+    found: list[str] = []
+    for match in _UNIT_NUMBER.findall(text or ""):
+        normalized = re.sub(r"\s+", "", match).replace(",", "")
+        if normalized not in found:
+            found.append(normalized)
+    return found
+
+
+def validate_script(raw: Any, sources: list, extra_source_text: str = "", diagnostics: list[str] | None = None,
+                    facts: Any = None) -> dict | None:
+    """스키마·분량·금지표현·수치 근거를 검사하고 정규화한다. 실패 사유는 코드로만 기록한다.
+
+    `facts`(팩트시트 dict 또는 팩트 목록)가 주어지면 v2 규칙을 추가로 적용한다:
+    씬마다 fact_ids 필수·팩트에 없는 단위 수치 금지·상투어 횟수·화면 문구 복사·같은 유형 씬 중복.
+    """
+    fact_items = _fact_items(facts)
+    fact_map = {str(f.get("fact_id")): f for f in fact_items} if fact_items else {}
+
     def reject(code: str) -> None:
         if diagnostics is not None:
             diagnostics.append(code)
@@ -204,6 +299,8 @@ def validate_script(raw: Any, sources: list, extra_source_text: str = "", diagno
     if scenes_in[0].get("type") != "hook" or scenes_in[-1].get("type") != "outro":
         return reject("scene_order")
     source_text = " ".join(s["snippet"] + s["title"] for s in sources) + " " + extra_source_text
+    if fact_map:  # P2: 팩트시트 수치도 '공식 근거'로 인정한다(인용 여부는 아래에서 따로 검사)
+        source_text += " " + " ".join(_fact_text(f) for f in fact_map.values())
     out: list[dict] = []
     for sc in scenes_in:
         t = sc.get("type")
@@ -244,6 +341,17 @@ def validate_script(raw: Any, sources: list, extra_source_text: str = "", diagno
             o.update(takeaway=_s(sc.get("takeaway"), 34), cta=CTA)
             if not o["takeaway"]:
                 return reject("outro_field")
+        if fact_map:
+            ids = sc.get("fact_ids")
+            if not isinstance(ids, list) or not ids:
+                return reject("fact_ids_missing")
+            cleaned = [str(x).strip() for x in ids if str(x).strip()]
+            if not cleaned:
+                return reject("fact_ids_missing")
+            unknown = [x for x in cleaned if x not in fact_map]
+            if unknown:
+                return reject("fact_id_unknown")
+            o["fact_ids"] = list(dict.fromkeys(cleaned))[:4]
         if any(eng._has_banned_phrase(v) for v in json.dumps(o, ensure_ascii=False).split('"')):
             return reject("banned_phrase")
         out.append(o)
@@ -252,7 +360,34 @@ def validate_script(raw: Any, sources: list, extra_source_text: str = "", diagno
         return reject("total_narration_length")
     if len({x["type"] for x in out[1:-1]}) < 3:
         return reject("scene_variety")
-    return {"badge": _s(raw.get("badge"), 10) or "품질 실무", "scenes": out}
+    if fact_map:
+        cited = {fid for scene in out for fid in scene.get("fact_ids", [])}
+        if len(cited) < 3:
+            return reject("fact_citation_shortage")
+        cited_text = re.sub(r"\s+", "", " ".join(_fact_text(fact_map[fid]) for fid in cited)).replace(",", "")
+        citation_text = " ".join(s["narration"] for s in out)
+        for number in _unit_numbers(citation_text):
+            if number not in cited_text:
+                return reject("number_not_in_facts")
+        body_text = " ".join(s["narration"] for s in out if s["type"] != "outro")
+        if len(CLICHE_PATTERN.findall(body_text)) > 1:
+            return reject("cliche_repetition")
+        copies = 0
+        for scene in out:
+            screen = re.sub(r"\s+", "", scene.get("headline") or scene.get("title") or scene.get("takeaway") or "")
+            narration = re.sub(r"\s+", "", scene["narration"])
+            if len(screen) >= 6 and screen in narration:
+                copies += 1
+        if copies > 1:
+            return reject("screen_copies_narration")
+        for i, scene in enumerate(out):
+            for other in out[i + 1:]:
+                if scene["type"] != other["type"]:
+                    continue
+                if difflib.SequenceMatcher(None, scene["narration"], other["narration"]).ratio() >= 0.6:
+                    return reject("duplicate_scene")
+    return {"badge": _s(raw.get("badge"), 10) or "품질 실무", "scenes": out,
+            "cited_facts": sorted({fid for s in out for fid in s.get("fact_ids", [])}) if fact_map else []}
 
 
 def _fingerprint(script: dict) -> str:
@@ -295,7 +430,12 @@ def generate_motion_script(topic: str, topic_id: int | None = None) -> tuple[dic
     avoid = _recent_topics()
     info = load_infographic(topic, topic_id)
     print(f"  [인포그래픽] {'본문 ' + str(len(info['text'])) + '자 반영 (' + info['title'] + ')' if info else '본문 없음 — 공식 출처만 사용'}")
-    user = _user_prompt(topic, angle, sources, avoid, info)
+    sheet = fact_sheet.load_for_seed(topic)
+    if sheet:
+        print(f"  [팩트시트] {sheet['pack_id']} · 팩트 {len(sheet['items'])}건을 대본 근거로 사용(v2)")
+    else:
+        print("  [팩트시트] 없음 — 기존 v1 근거 경로로 대본을 씁니다")
+    user = _user_prompt(topic, angle, sources, avoid, info, sheet)
     try:
         max_attempts = int(os.environ.get("QA_LLM_MAX_ATTEMPTS_PER_MODEL", "5"))
     except (TypeError, ValueError):
@@ -324,48 +464,70 @@ def generate_motion_script(topic: str, topic_id: int | None = None) -> tuple[dic
         "scene_variety": "hook/outro 사이에서 서로 다른 가운데 씬 유형을 3종 이상 사용하세요.",
         "duplicate_fingerprint": "최근 대본과 문장·표현을 겹치지 않도록 새 앵글과 완전히 새로운 narration으로 작성하세요.",
         "malformed_response": "필수 필드와 자료형을 확인하고 JSON 스키마에 맞춰 작성하세요.",
+        "fact_ids_missing": "모든 씬에 fact_ids를 1개 이상 넣으세요. 팩트시트의 fact_id만 쓸 수 있습니다.",
+        "fact_id_unknown": "fact_ids에는 팩트시트에 실제로 있는 fact_id(F1~)만 넣으세요.",
+        "fact_citation_shortage": "서로 다른 팩트를 전체에서 최소 3개 인용하세요.",
+        "number_not_in_facts": "낭독문의 단위 수치는 인용한 팩트의 수치만 쓰세요. 팩트에 없는 수치는 빼세요.",
+        "cliche_repetition": "'중요합니다/확인하세요/철저히/꼼꼼히' 같은 일반론을 빼고 구체적 사실로 바꾸세요.",
+        "screen_copies_narration": "화면 문구는 낭독문을 복사하지 말고 숫자·결론만 짧게 뽑으세요.",
+        "duplicate_scene": "같은 유형의 씬을 비슷한 문장으로 반복하지 마세요. 각 씬은 다른 사실을 다루세요.",
     }
-    for name in [p.strip() for p in os.environ.get("QA_LLM_PROVIDERS", "claude_cli").split(",") if p.strip()]:
-        fn = PROVIDERS.get(name)
-        if not fn:
-            continue
-        retry_feedback = ""
-        for attempt in range(1, max_attempts + 1):
-            try:
-                raw = fn(SYSTEM_PROMPT, user + retry_feedback + "\n\n생성 시도 " + str(attempt) + ": 직전 시도와 다르게 새로 작성.")
-            except (subprocess.SubprocessError, OSError) as exc:
-                print(f"  [LLM] {name} 호출 실패: {type(exc).__name__}")
-                break
-            if raw is None:
-                break
-            got_response = True
-            diagnostics: list[str] = []
-            parsed: Any = None
-            try:
-                parsed = json.loads(eng._strip_json_fence(raw))
-                cand = validate_script(parsed, sources, info["text"] if info else "", diagnostics)
-            except json.JSONDecodeError:
-                cand = None
-                diagnostics.append("invalid_json")
-            except (ValueError, TypeError, AttributeError, KeyError) as exc:
-                cand = None
-                diagnostics.append("malformed_response")
-            if cand is not None:
-                if _fingerprint(cand) not in recent:
-                    script, provider = cand, name
+    providers = [p.strip() for p in os.environ.get("QA_LLM_PROVIDERS", "claude_cli").split(",") if p.strip()]
+
+    def attempt(system_prompt: str, facts_for_validation: Any) -> tuple[dict | None, str, list[str], bool]:
+        """공급자 순서대로 대본 생성·검증을 시도한다. 성공하면 (script, provider, [], got_response)."""
+        got = False
+        codes: list[str] = []
+        for name in providers:
+            fn = PROVIDERS.get(name)
+            if not fn:
+                continue
+            retry_feedback = ""
+            for attempt_no in range(1, max_attempts + 1):
+                try:
+                    raw = fn(system_prompt, user + retry_feedback + "\n\n생성 시도 " + str(attempt_no) + ": 직전 시도와 다르게 새로 작성.")
+                except (subprocess.SubprocessError, OSError) as exc:
+                    print(f"  [LLM] {name} 호출 실패: {type(exc).__name__}")
                     break
-                diagnostics = ["duplicate_fingerprint"]
-            if not diagnostics:
-                diagnostics = ["malformed_response"]
-            reason_codes = list(dict.fromkeys(diagnostics))
-            last_codes = reason_codes
-            print("  [LLM] " + name + " 검증 실패 코드: " + ",".join(reason_codes) + " (시도 " + str(attempt) + "/" + str(max_attempts) + ")")
-            if parsed is not None:
-                print("  [LLM] 측정: " + _narration_metrics(parsed))
-            guidance = " ".join(feedback_by_code.get(code, "JSON 스키마와 모든 검증 조건을 다시 확인하세요.") for code in reason_codes)
-            retry_feedback = "\n\n[직전 응답 수정 요청]\n" + guidance + " 안전·근거·중복검사 기준은 완화하지 말고, JSON 객체 하나만 반환하세요."
-        if script:
-            break
+                if raw is None:
+                    break
+                got = True
+                diagnostics: list[str] = []
+                parsed: Any = None
+                try:
+                    parsed = json.loads(eng._strip_json_fence(raw))
+                    cand = validate_script(parsed, sources, info["text"] if info else "", diagnostics, facts_for_validation)
+                except json.JSONDecodeError:
+                    cand = None
+                    diagnostics.append("invalid_json")
+                except (ValueError, TypeError, AttributeError, KeyError):
+                    cand = None
+                    diagnostics.append("malformed_response")
+                if cand is not None:
+                    if _fingerprint(cand) not in recent:
+                        return cand, name, [], got
+                    diagnostics = ["duplicate_fingerprint"]
+                if not diagnostics:
+                    diagnostics = ["malformed_response"]
+                codes = list(dict.fromkeys(diagnostics))
+                print("  [LLM] " + name + " 검증 실패 코드: " + ",".join(codes) + " (시도 " + str(attempt_no) + "/" + str(max_attempts) + ")")
+                if parsed is not None:
+                    print("  [LLM] 측정: " + _narration_metrics(parsed))
+                guidance = " ".join(feedback_by_code.get(code, "JSON 스키마와 모든 검증 조건을 다시 확인하세요.") for code in codes)
+                retry_feedback = "\n\n[직전 응답 수정 요청]\n" + guidance + " 안전·근거·중복검사 기준은 완화하지 말고, JSON 객체 하나만 반환하세요."
+        return None, "", codes, got
+
+    script, provider, last_codes, got_response = attempt(
+        SYSTEM_PROMPT_V2 if sheet else SYSTEM_PROMPT, sheet if sheet else None)
+    if script is None and sheet and os.environ.get("QA_SCRIPT_V2_STRICT") != "1":
+        # v2(팩트 인용) 검증을 끝내 통과하지 못하면, 방송을 세우지 않고 v1 근거 대본으로 폴백한다.
+        print("  [대본] v2(팩트 인용) 미통과 — v1 근거 대본으로 안전 폴백")
+        v1_script, v1_provider, v1_codes, v1_got = attempt(SYSTEM_PROMPT, None)
+        got_response = got_response or v1_got
+        if v1_script is not None:
+            script, provider = v1_script, v1_provider
+        else:
+            last_codes = v1_codes or last_codes
     if not script:
         if os.environ.get("QA_ALLOW_FALLBACK") != "1":
             if got_response:
@@ -384,7 +546,11 @@ def generate_motion_script(topic: str, topic_id: int | None = None) -> tuple[dic
             "renderer": "remotion", "script_fingerprint": _fingerprint(script),
             "official_sources": sources, "source_count": len(sources),
             "infographic_id": info["id"] if info else None, "infographic_chars": len(info["text"]) if info else 0,
-            "generated_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+            "fact_sheet_pack": sheet["pack_id"] if sheet else None,
+            "fact_sheet_seed": (sheet.get("seed_keyword") if sheet else None),
+            "cited_facts": script.get("cited_facts") or [],
+            "script_prompt": "v2_fact_cited" if (sheet and script.get("cited_facts")) else "v1",
+            "generated_at": aud.kst_now().isoformat(timespec="seconds"),
             "review_note": "게시 전 최신 고시 원문·사업장 유효성 평가·표현 적정성을 최종 확인하세요."}
     eng.METADATA_DIR.mkdir(parents=True, exist_ok=True)
     eng._metadata_path(topic, story_id).write_text(json.dumps({**meta, "script": script}, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -405,27 +571,68 @@ def _recent_topics(limit: int = 10) -> list[str]:
 
 # ───────────────────────── TTS · 자막 · 타이밍 ─────────────────────────
 def _probe(path: Path) -> float:
-    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", str(path)],
-                       capture_output=True, text=True)
-    return float(r.stdout.strip())
+    return aud.probe_duration(path)
 
 
-async def _tts(scenes: list[dict], run: Path, rate: str) -> None:
+async def _edge_tts(text: str, out: Path, rate: str) -> None:
     import edge_tts
+    await edge_tts.Communicate(text, VOICE, rate=rate).save(str(out))
+
+
+def _atempo(scenes: list[dict], factor: float) -> None:
+    """Gemini TTS처럼 속도 인자가 없는 음성을 ffmpeg atempo로 미세 압축한다(피치 유지)."""
+    factor = max(1.0, min(1.30, float(factor)))
+    if factor <= 1.001:
+        return
+    for s in scenes:
+        src = BASE_DIR / "qa-shorts" / "public" / s["audio"]
+        tmp = src.with_name(src.stem + "_speed.wav")
+        res = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src),
+                              "-af", f"atempo={factor:.3f}", "-ar", "48000", "-ac", "1",
+                              "-c:a", "pcm_s16le", str(tmp)],
+                             capture_output=True, text=True, timeout=180)
+        if res.returncode == 0 and tmp.exists() and tmp.stat().st_size > 2048:
+            tmp.replace(src)
+            s["_sec"] = aud.probe_duration(src)
+
+
+def _synthesize_scenes(scenes: list[dict], run: Path, rate: str, engine: str) -> dict:
+    """씬별 TTS → 무음 트리밍 → 48kHz WAV. Gemini 실패는 그 씬만 edge-tts로 안전 폴백."""
+    stats = {"requested": engine, "gemini": 0, "edge": 0}
+    engine_now = engine
     for i, s in enumerate(scenes, 1):
-        out = run / f"scene_{i:02d}.mp3"
-        await edge_tts.Communicate(s["narration"], VOICE, rate=rate).save(str(out))
-        s["audio"] = f"run/{run.name}/{out.name}"
-        s["_sec"] = _probe(out)
+        source: Path | None = None
+        used = "edge"
+        if engine_now == "gemini":
+            gem = run / f"scene_{i:02d}.gemini.wav"
+            try:
+                info = qa_tts_gemini.synthesize(s["narration"], gem, scene_type=s.get("type"))
+                source, used = gem, "gemini"
+                print(f"  [TTS] 씬{i:02d} Gemini({info['voice']}) {aud.probe_duration(gem):.1f}s")
+            except Exception as exc:  # noqa: BLE001 - 어떤 실패든 edge-tts로 내려간다
+                print(f"  [TTS] 씬{i:02d} Gemini 실패 → edge-tts 폴백: {str(exc)[:140]}")
+                if i == 1:
+                    engine_now = "edge"  # 첫 씬부터 실패하면 실행 전체를 edge-tts로 통일(음색 혼합 방지)
+        if source is None:
+            mp3 = run / f"scene_{i:02d}.mp3"
+            asyncio.run(_edge_tts(s["narration"], mp3, rate))
+            source = mp3
+        trimmed = aud.trim_silence(source, run / f"scene_{i:02d}.wav")
+        s["audio"] = f"run/{run.name}/{trimmed.name}"
+        s["_sec"] = aud.probe_duration(trimmed)
+        s["_tts"] = used
+        stats[used] += 1
+    return stats
 
 
-def _captions(text: str, frames: int, lead: int = 5) -> list[dict]:
-    """문장→어절 묶음(≤15자) 단위 자막. 글자 수 비례로 음성 구간에 배분한다."""
+def _captions(text: str, frames: int, lead: int = 5, max_chars: int | None = None) -> list[dict]:
+    """문장→어절 묶음(기본 18자) 단위 자막. 글자 수 비례로 음성 구간에 배분한다."""
+    limit = max_chars or int(os.environ.get("QA_CAPTION_CHARS", "18"))
     chunks: list[str] = []
     for sent in re.split(r"(?<=[.!?])\s+", text.strip()):
         cur = ""
         for w in sent.split():
-            if cur and len(cur) + 1 + len(w) > 15:
+            if cur and len(cur) + 1 + len(w) > limit:
                 chunks.append(cur)
                 cur = w
             else:
@@ -444,11 +651,25 @@ def _captions(text: str, frames: int, lead: int = 5) -> list[dict]:
 
 def build_props(script: dict, run: Path) -> dict:
     scenes = script["scenes"]
-    for rate in ("+5%", "+15%", "+25%"):
-        asyncio.run(_tts(scenes, run, rate))
+    engine = qa_tts_gemini.requested_engine()
+    if engine == "gemini" and not qa_tts_gemini.is_available():
+        print("  [TTS] GEMINI_API_KEY 없음 → edge-tts로 진행")
+        engine = "edge"
+    rates = ("+5%", "+15%", "+25%") if engine == "edge" else ("+0%",)
+    stats: dict = {"requested": engine}
+    total = 0.0
+    for rate in rates:
+        stats = _synthesize_scenes(scenes, run, rate, engine)
         voice = sum(s["_sec"] for s in scenes)
-        total = voice + 0.45 * len(scenes)
-        print(f"  [TTS] rate={rate} 낭독 {voice:.1f}s → 총 {total:.1f}s")
+        total = voice + SCENE_GAP * len(scenes)
+        print(f"  [TTS] engine={stats['requested']}(gemini {stats['gemini']}/edge {stats['edge']}) "
+              f"낭독 {voice:.1f}s → 총 {total:.1f}s")
+        if engine == "gemini" and total > MAX_SEC - 1:  # 속도 인자가 없어 atempo로 한 번만 압축
+            _atempo(scenes, total / (MAX_SEC - 1))
+            voice = sum(s["_sec"] for s in scenes)
+            total = voice + SCENE_GAP * len(scenes)
+            print(f"  [TTS] atempo 보정 후 총 {total:.1f}s")
+            break
         if total <= MAX_SEC - 1:
             break
     if total > MAX_SEC:
@@ -458,14 +679,16 @@ def build_props(script: dict, run: Path) -> dict:
         raise RuntimeError(f"영상 길이 {total:.1f}s < {MIN_SEC}s — 대본이 너무 짧습니다")
     cursor = 0
     for i, s in enumerate(scenes):
-        frames = round((s["_sec"] + 0.45 + (pad if i == len(scenes) - 1 else 0)) * FPS)
+        frames = round((s["_sec"] + SCENE_GAP + (pad if i == len(scenes) - 1 else 0)) * FPS)
         s["startFrame"], s["durationFrames"] = cursor, frames
         s["captions"] = _captions(s["narration"], round((s["_sec"] + 0.2) * FPS))
         cursor += frames
         s.pop("_sec", None)
-    bgm = "run/bgm.wav" if _stage_file(AUDIO_DIR / "bgm_ambient_tech.wav", run.parent / "bgm.wav") else None
-    sfx = "run/sfx.wav" if _stage_file(AUDIO_DIR / "sfx_whoosh.wav", run.parent / "sfx.wav") else None
-    return {"topic": "", "badge": script["badge"], "scenes": scenes, "totalFrames": cursor, "bgm": bgm, "sfx": sfx}
+    assets = aud.ensure_audio_assets(AUDIO_DIR)
+    bgm = "run/bgm.wav" if assets.get("bgm") and _stage_file(assets["bgm"], run.parent / "bgm.wav") else None
+    sfx = "run/sfx.wav" if assets.get("whoosh") and _stage_file(assets["whoosh"], run.parent / "sfx.wav") else None
+    return {"topic": "", "badge": script["badge"], "scenes": scenes, "totalFrames": cursor,
+            "bgm": bgm, "sfx": sfx, "tts": stats, "scene_gap_sec": SCENE_GAP}
 
 
 def _stage_file(src: Path, dst: Path) -> bool:
@@ -492,25 +715,27 @@ def render(props: dict, out: Path) -> None:
 def build_motion_short(topic: str, topic_id: int | None = None) -> dict:
     """주제 → MP4. 반환: {path, filename, scenes(메타용), meta}"""
     VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
-    stamp = dt.datetime.now().strftime("%H%M%S")
+    stamp = aud.kst_stamp("%H%M%S")
     run = RUN_DIR / stamp
     run.mkdir(parents=True, exist_ok=True)
     print("\n[1/3] 모션 대본 생성")
     script, meta = generate_motion_script(topic, topic_id)
-    print("[2/3] Edge-TTS 음성 · 자막 타이밍")
+    print("[2/3] TTS 음성 · 무음 트리밍 · 자막 타이밍")
     props = build_props(script, run)
     props["topic"] = topic
     clean = re.sub(r"[^0-9A-Za-z가-힣_-]+", "_", topic).strip("_")[:30] or "topic"
-    filename = f"{dt.date.today().isoformat()}_{clean}_shorts.mp4"
+    filename = f"{aud.kst_date_str()}_{clean}_shorts.mp4"  # 파일명 날짜는 KST 기준
     out = VIDEOS_DIR / filename
     print(f"[3/3] Remotion 렌더 ({props['totalFrames'] / FPS:.1f}s, {len(props['scenes'])}씬)")
     render(props, out)
+    mastering = aud.master_loudness(out)
     shutil.rmtree(run, ignore_errors=True)
     meta_scenes = []
     for s in script["scenes"]:
         meta_scenes.append({"title": s.get("headline") or s.get("title") or s.get("takeaway", ""), "subtitle": s.get("sub") or s.get("caption") or ""})
     return {"path": str(out), "filename": filename, "scenes": meta_scenes, "meta": meta,
-            "duration_sec": props["totalFrames"] / FPS, "props": props}
+            "duration_sec": aud.probe_duration(out) or props["totalFrames"] / FPS, "props": props,
+            "mastering": mastering}
 
 
 if __name__ == "__main__":
