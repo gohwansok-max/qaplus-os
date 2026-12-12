@@ -65,3 +65,8 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# HyperFrames 렌더 임시 산출물 (실패·중단 시 남는 작업 폴더: 저장소 비대 방지)
+outputs/videos/work-*/
+outputs/videos/.*.hf-transaction-*/
+qa-shorts/hyperframes/.hyperframes/

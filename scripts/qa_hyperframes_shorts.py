@@ -250,7 +250,7 @@ def _audio_markup(scenes: list[dict], starts: list[float], audio_paths: list[str
         carve = {"enabled": True, "sources": ["voiceover"], "strength": 0.55} if voice_ids else {"enabled": False}
         tags.append(
             f'<audio id="bgm-bed" src="{_esc(bgm)}" data-start="0" data-duration="{total:.3f}" '
-            f'data-track-index="1" data-volume="0.12" data-fade-in="0.8" data-fade-out="1.5" '
+            f'data-track-index="1" data-volume="0.9" data-fade-in="0.8" data-fade-out="1.5" '
             f'data-fx-carve="{_attr_json(carve)}" preload="auto"></audio>')
     if sfx:
         whoosh = sfx.get("whoosh")

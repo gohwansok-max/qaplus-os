@@ -73,6 +73,9 @@
   - 32초 테스트(6씬·스틸 2장·BGM·SFX) → **1080×1920 / 30fps / H.264 1.6Mbps / 32.0초 / 6.9MB**, 렌더 1분 22초
   - `hyperframes check --strict` → **Lint 0, Runtime 0, Layout 0 errors/0 warnings, Contrast 36/36 WCAG AA**
   - 프레임 직접 확인: 하단 자막이 렌더되고 **현재 어절만 청록색**으로 강조됨. 0.6초↔3.6초 프레임 비교로 **켄번스 줌(1.0→1.06)** 동작 확인
+  - 실제 Edge-TTS 음성 6씬(40.5초)으로 전체 파이프라인 재검증:
+    무음 구간 **최대 0.28초**(기존 1.28~1.88초) · BGM 공백 구간 −35.9 dB(들리되 음성 −21 dB 아래) ·
+    마스터링 −16.85 → **−14.14 LUFS**, TP −1.03 dBTP
   - 렌더된 MP4에 마스터링 적용: −32.85 → **−14.03 LUFS**
   - `--crf 16 --max-bitrate 8M` 인자가 0.9.107에서 정상 수용됨
 - 수정 과정에서 실제로 잡은 계약 위반(모두 반영):
@@ -82,6 +85,8 @@
   ④ 60초 BGM 루프가 영상보다 짧으면 슬롯이 줄어드는 문제 → `prepare_bgm()`으로 영상 길이에 맞춰 연장
   ⑤ 안전영역(YouTube Shorts·Reels 교집합 x 65~888, y 288~1248)에 맞춰 여백 120px·자막 bottom 672px로 조정,
      브랜드·진행바는 `data-layout-allow-safe-zone`으로 의도적 예외 처리
+- BGM 음량: 원본 루프가 −33 LUFS 수준이라 `data-volume` 0.12로는 사실상 들리지 않았다 →
+  `prepare_bgm()`이 스테이징 때 −30 LUFS로 맞추고 `data-volume` 0.9로 재생(음성 구간은 carve가 덕킹).
 - 남은 미검증: 실제 Claude 대본·Gemini TTS·Gemini 스틸 생성은 이 환경에서 API를 부를 수 없어 미실행(다음 정기 실행에서 확인).
 
 ## 7. 되돌리기
