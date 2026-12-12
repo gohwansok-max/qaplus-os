@@ -69,16 +69,20 @@
 - `python -m unittest discover -s tests -p "test_*.py"` → **90개 통과**(기존 62 + 신규 28)
 - `ffmpeg` 실측: 3.2초(무음 1.2 + 톤 1.0 + 무음 1.4) → 트리밍 후 0.99초
 - `loudnorm` 실측: −33.95 LUFS → **−14.05 LUFS**, TP −13.25 dBTP (목표 −14/−1)
-- **HyperFrames CLI 0.9.107 실측**(Node 22 임시 설치 후 6씬 HTML 생성):
-  - `hyperframes check` → **Lint 0 errors / 0 warnings** (수정 전 2 errors → 수정)
-  - 발견·수정한 계약: ① 자막 속성 `data-start/data-end`는 HyperFrames 예약어 → `data-cap-start/data-cap-end`로 변경,
-    ② `@font-face` 이름과 사용 패밀리명 불일치(Pretendard Variable) 수정 + Noto Sans KR은 Google Fonts로 선언,
-    ③ BGM 덕킹은 클립 목록 대신 `hf-audio-group id="voiceover"` 그룹 기준 carve로 변경,
-    ④ 스틸 `<img>`에 Stable id 부여
-  - 생성 HTML의 GSAP 스크립트는 `node --check` 통과
-- 실제 MP4 렌더는 이 작업 환경에 Chrome 시스템 라이브러리(libnss3 등)가 없어 미실행 →
-  다음 정기 실행(06:17 KST) 또는 수동 `workflow_dispatch`에서 최종 확인 필요.
-  (`check --strict` 실패는 경고만 남기고 렌더를 계속하도록 해, 린트 차이로 자동화가 멈추지 않게 했다.)
+- **HyperFrames CLI 0.9.107로 실제 렌더까지 완료**(Node 22 + Chrome headless 임시 구성):
+  - 32초 테스트(6씬·스틸 2장·BGM·SFX) → **1080×1920 / 30fps / H.264 1.6Mbps / 32.0초 / 6.9MB**, 렌더 1분 22초
+  - `hyperframes check --strict` → **Lint 0, Runtime 0, Layout 0 errors/0 warnings, Contrast 36/36 WCAG AA**
+  - 프레임 직접 확인: 하단 자막이 렌더되고 **현재 어절만 청록색**으로 강조됨. 0.6초↔3.6초 프레임 비교로 **켄번스 줌(1.0→1.06)** 동작 확인
+  - 렌더된 MP4에 마스터링 적용: −32.85 → **−14.03 LUFS**
+  - `--crf 16 --max-bitrate 8M` 인자가 0.9.107에서 정상 수용됨
+- 수정 과정에서 실제로 잡은 계약 위반(모두 반영):
+  ① 자막 속성 `data-start/data-end`는 HyperFrames 예약어 → `data-cap-start/data-cap-end`
+  ② `@font-face` 이름 불일치(Pretendard Variable) + Pretendard CDN 경로 404 → `npm/pretendard@1.3.9` 경로로 수정, Noto Sans KR은 Google Fonts 선언
+  ③ BGM 덕킹을 클립 목록 대신 `hf-audio-group id="voiceover"` 그룹 기준 carve로 변경
+  ④ 60초 BGM 루프가 영상보다 짧으면 슬롯이 줄어드는 문제 → `prepare_bgm()`으로 영상 길이에 맞춰 연장
+  ⑤ 안전영역(YouTube Shorts·Reels 교집합 x 65~888, y 288~1248)에 맞춰 여백 120px·자막 bottom 672px로 조정,
+     브랜드·진행바는 `data-layout-allow-safe-zone`으로 의도적 예외 처리
+- 남은 미검증: 실제 Claude 대본·Gemini TTS·Gemini 스틸 생성은 이 환경에서 API를 부를 수 없어 미실행(다음 정기 실행에서 확인).
 
 ## 7. 되돌리기
 

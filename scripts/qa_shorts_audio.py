@@ -253,6 +253,26 @@ def ensure_audio_assets(audio_dir: str | Path | None = None) -> dict[str, Path |
     return {k: (v if v.exists() and v.stat().st_size >= 1024 else None) for k, v in files.items()}
 
 
+def prepare_bgm(src: str | Path, dst: str | Path, duration: float) -> Path | None:
+    """BGM 루프를 영상 길이에 맞춰 늘인다(60초 루프가 짧은 영상에서 끊기는 문제 방지).
+
+    HyperFrames는 `data-duration`보다 미디어가 짧으면 슬롯을 미디어 길이로 줄이기 때문에,
+    영상 길이와 같은 길이의 트랙을 미리 만들어 둔다.
+    """
+    src, dst = Path(src), Path(dst)
+    if not src.exists() or duration <= 0:
+        return None
+    res = _run([
+        "ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(src),
+        "-t", f"{float(duration):.3f}", "-ar", "48000", "-ac", "2",
+        "-c:a", "pcm_s16le", str(dst),
+    ], timeout=180)
+    if res.returncode != 0 or not dst.exists() or dst.stat().st_size < 2048:
+        print(f"  [오디오] BGM 연장 실패 — 원본 사용: {(res.stderr or '').strip()[:120]}")
+        return None
+    return dst
+
+
 def make_grain_image(dst: str | Path, width: int = 360, height: int = 640, seed: int = 7) -> Path | None:
     """그라디언트 밴딩 완화용 미세 그레인 PNG(타일 반복용). 실패하면 None."""
     try:
