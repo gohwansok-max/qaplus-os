@@ -39,6 +39,7 @@ from typing import Any, Callable, Iterable
 from zoneinfo import ZoneInfo
 
 import requests
+from urllib.parse import urljoin
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 FACT_SHEET_DIR = BASE_DIR / "knowledge" / "fact_sheets"
@@ -149,9 +150,34 @@ def seed_words(seed: str | None) -> tuple[str, ...]:
 
 
 # ───────────────────────── 수집기 ─────────────────────────
-def _get(url: str, **kwargs) -> requests.Response | None:
+
+#: 대본 소재로 쓸 수 있는 관리·기준 키워드 / 제외할 행정 공지
+RELEVANT_WORDS = ("고시", "입법", "개정", "기준", "규격", "회수", "판매중지", "알레르", "이물",
+                  "표시", "검사", "위생", "세척", "온도", "한계기준", "HACCP", "해썹", "인증",
+                  "부적합", "잔류", "미생물", "보존료", "유통기한", "원산지", "영양")
+IRRELEVANT_WORDS = ("지정 현황", "채용", "입찰", "공모", "휴무", "시스템 점검", "서비스 점검",
+                    "인사", "조직", "행사 안내", "설문", "만족도", "홈페이지", "앱 ", "업무협약",
+                    "기념", "축하", "수상", "캠페인 신청")
+
+
+def _is_relevant(title: str) -> bool:
+    text = str(title or "")
+    if any(word in text for word in IRRELEVANT_WORDS):
+        return False
+    return any(word.upper() in text.upper() for word in RELEVANT_WORDS)
+
+
+def _title_key(title: str) -> str:
+    """날짜·괄호·숫자를 지운 제목 키(같은 공지의 반복 게시를 하나로 묶는다)."""
+    text = re.sub(r"\([^)]*\)|\[[^\]]*\]", "", str(title or ""))
+    text = re.sub(r"[0-9.\-/]+", "", text)
+    return re.sub(r"\s+", "", text)[:24]
+
+
+def _get(url: str, timeout: int | None = None, **kwargs) -> requests.Response | None:
     try:
-        return requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT, **kwargs)
+        return requests.get(url, headers={"User-Agent": USER_AGENT},
+                            timeout=timeout or TIMEOUT, **kwargs)
     except requests.RequestException as exc:
         print(f"  [팩트시트] 요청 실패 {url[:70]}: {type(exc).__name__}")
         return None
@@ -229,14 +255,10 @@ def _parse_notice_list(url: str, kind: str, limit: int = 12) -> list[dict[str, s
     text = res.text or ""
     rows: list[dict[str, str]] = []
     for match in re.finditer(r"<a[^>]+href=\"([^\"]*(?:seq|brd|no)=\d+[^\"]*)\"[^>]*>(.*?)</a>", text, re.S):
-        href, label = match.group(1), _clean(re.sub(r"<[^>]+>", " ", html.unescape(match.group(2))), 160)
-        if len(label) < 8:
+        href, label = match.group(1).replace("&amp;", "&"), _clean(re.sub(r"<[^>]+>", " ", html.unescape(match.group(2))), 160)
+        if len(label) < 8 or not _is_relevant(label):
             continue
-        if not any(word in label for word in ("고시", "입법", "개정", "알림", "안내", "공지", "기준", "회수", "HACCP", "해썹")):
-            continue
-        if href.startswith("/"):
-            href = "https://www." + url.split("//")[1].split("/")[0] + href
-        rows.append({"kind": kind, "title": label, "url": href})
+        rows.append({"kind": kind, "title": label, "url": urljoin(url, href)})
         if len(rows) >= limit:
             break
     return rows
@@ -316,8 +338,8 @@ def _notice_fact(row: dict[str, str], idx: int, seed: str | None) -> dict[str, A
         "source_url": row.get("url", ""),
         "doc_no": doc_no,
         "effective_date": effective,
-        "quote": title,
-        "numbers": extract_numbers(title, label),
+        "quote": _clean(row.get("quote") or title, 200),
+        "numbers": extract_numbers(row.get("quote") or title, label),
         "why_it_matters": why,
         "check_point": check,
         "anonymize": False,
@@ -348,6 +370,55 @@ def _score(fact: dict[str, Any], seed: str | None) -> int:
     if any(word in text for word in ("표시", "한계기준", "세척", "이물", "알레르", "온도", "기록")):
         score += 1
     return score
+
+
+
+def _page_text(url: str, limit: int = 30000) -> str:
+    """공지 상세 페이지의 본문 텍스트(태그 제거). 실패하면 빈 문자열."""
+    res = _get(url, timeout=8)
+    if res is None or res.status_code != 200:
+        return ""
+    raw = res.text or ""
+    raw = re.sub(r"(?is)<(script|style|nav|header|footer)[^>]*>.*?</\1>", " ", raw)
+    raw = re.sub(r"(?s)<[^>]+>", " ", raw)
+    text = re.sub(r"\s+", " ", html.unescape(raw)).strip()
+    return text[:limit]
+
+
+_BOILERPLATE = ("첨부파일", "다운로드", "조회수", "게시판태그", "등록일", "미리보기", "본문 바로가기")
+
+
+def _pick_quote(text: str, title: str) -> str:
+    """본문에서 수치·기준이 들어간 문장을 인용문으로 뽑는다(없으면 제목)."""
+    cleaned = text.replace(title[:20], " ") if title else text
+    sentences = [x.strip() for x in re.split(r"(?<=[.다])\s+", cleaned) if len(x.strip()) >= 25]
+    for sentence in sentences:
+        if _NUMBER.search(sentence) or _DOC_NO.search(sentence):
+            return _clean(sentence, 200)
+    return ""
+
+
+def enrich_notice(row: dict[str, str]) -> dict[str, str]:
+    """공지 상세 본문을 읽어 인용문·수치·문서번호를 채운다(실패하면 원본 유지)."""
+    try:
+        text = _page_text(row.get("url", ""))
+        if not text:
+            return row
+        title = row.get("title", "")
+        head = title[:25] if title else ""
+        at = text.find(head) if head else -1
+        region = text[at:at + 6000] if at >= 0 else text[-8000:]
+        quote = _pick_quote(region, title)
+        # 첨부파일 안내·조회수 같은 게시판 부스러기는 인용문으로 쓰지 않는다.
+        if not quote or any(word in quote for word in _BOILERPLATE):
+            return row
+        body = dict(row)
+        body["quote"] = quote
+        body["body_numbers"] = [f"{n['value']}{n['unit']}" for n in extract_numbers(quote)]
+        body["doc_no"] = extract_doc_no(quote) or extract_doc_no(region[:1200])
+        return body
+    except Exception:  # noqa: BLE001 - 보강은 실패해도 수집을 막지 않는다
+        return row
 
 
 def build_fact_sheet(
@@ -383,7 +454,10 @@ def build_fact_sheet(
         fact = _recall_fact(row, 0, seed)
         if fact:
             candidates.append(fact)
-    for row in others[:40]:
+    # 수집기를 주입한 테스트에서는 네트워크 보강을 하지 않는다(결정적 실행).
+    enriched = [enrich_notice(row) if (fetchers is None and idx < 3) else row
+                for idx, row in enumerate(others[:40])]
+    for row in enriched:
         fact = _notice_fact(row, 0, seed)
         if fact:
             candidates.append(fact)
@@ -392,7 +466,7 @@ def build_fact_sheet(
     unique: list[dict[str, Any]] = []
     seen: set[str] = set()
     for fact in candidates:
-        key = re.sub(r"\s+", "", fact["title"] + fact["quote"])[:120]
+        key = _title_key(fact["title"])
         if key in seen:
             continue
         seen.add(key)
