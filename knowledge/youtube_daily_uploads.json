@@ -622,11 +622,14 @@
       "uploaded_at_kst": "2026-12-12T06:21:44+09:00"
     },
     "2026-12-13": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "49027359277",
+      "video_id": "oLqQO7EPK6s",
+      "url": "https://youtube.com/shorts/oLqQO7EPK6s",
       "topic": "8D 문제해결 프로세스",
-      "reserved_at_kst": "2026-12-13T06:25:30+09:00"
+      "title": "[HACCP 실무] 8D 문제해결 프로세스 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-13T06:25:30+09:00"
     }
   }
 }
