@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-14",
+    "topic": "미생물 성장곡선 4단계",
+    "title": "미생물 성장곡선 4단계 완벽 정리: 냉각 공정 CCP 한계기준과 현장 제어 실무 매뉴얼",
+    "file": "outputs/2026/12/14/[블로그최종]_미생물_성장곡선_4단계.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "3676521656109301281",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
