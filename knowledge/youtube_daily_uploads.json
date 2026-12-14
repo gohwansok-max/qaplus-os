@@ -642,11 +642,14 @@
       "uploaded_at_kst": "2026-12-14T06:25:05+09:00"
     },
     "2026-12-15": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "49394990520",
+      "video_id": "OI-jOQJOZdU",
+      "url": "https://youtube.com/shorts/OI-jOQJOZdU",
       "topic": "식품공장 투자비와 운영비",
-      "reserved_at_kst": "2026-12-15T06:25:30+09:00"
+      "title": "[HACCP 실무] 식품공장 투자비와 운영비 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-15T06:25:30+09:00"
     }
   }
 }
