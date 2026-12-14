@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-15",
+    "topic": "OCR과 BCR의 차이점",
+    "title": "소비기한 오인쇄 막으려면? 식품공장 실무자를 위한 OCR vs BCR 완벽 비교 가이드",
+    "file": "outputs/2026/12/15/[블로그최종]_OCR과_BCR의_차이점.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "3564139152193121709",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
