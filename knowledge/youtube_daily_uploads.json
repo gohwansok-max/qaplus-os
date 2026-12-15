@@ -652,11 +652,14 @@
       "uploaded_at_kst": "2026-12-15T06:25:30+09:00"
     },
     "2026-12-16": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "49649566073",
+      "video_id": "balW1vIs3Ko",
+      "url": "https://youtube.com/shorts/balW1vIs3Ko",
       "topic": "린 생산 관리",
-      "reserved_at_kst": "2026-12-16T06:25:36+09:00"
+      "title": "[HACCP 실무] 린 생산 관리 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-16T06:25:36+09:00"
     }
   }
 }
