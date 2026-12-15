@@ -1,0 +1,116 @@
+{
+  "story_id": "20261215212032214403-e837e10d",
+  "topic": "린 생산 관리",
+  "story_angle": "response-window",
+  "generation_mode": "claude_cli",
+  "renderer": "remotion",
+  "script_fingerprint": "3b75c7c9502081f5bc811b18e855b637a37b89894343de545a0ca1467cbe0675",
+  "official_sources": [],
+  "source_count": 0,
+  "infographic_id": 148,
+  "infographic_chars": 1004,
+  "fact_sheet_pack": "FS-2026-12-16",
+  "fact_sheet_seed": "린 생산 관리",
+  "cited_facts": [
+    "F1",
+    "F2",
+    "F4",
+    "F5"
+  ],
+  "script_prompt": "v2_fact_cited",
+  "generated_at": "2026-12-16T06:21:04+09:00",
+  "review_note": "게시 전 최신 고시 원문·사업장 유효성 평가·표현 적정성을 최종 확인하세요.",
+  "script": {
+    "badge": "린 생산 관리",
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "7대 낭비 중 불량, 이탈 직후엔 추정이 키웁니다.",
+        "kicker": "린 생산 · 이탈 직후",
+        "headline": "원인 추정 전에\n식별·격리 먼저",
+        "sub": "7대 낭비 중 '불량'을 막는 순서",
+        "fact_ids": [
+          "F4"
+        ]
+      },
+      {
+        "type": "compare",
+        "narration": "A사 양념육 알레르기 미표시 회수처럼, 범위를 못 정하면 대상이 커집니다. 원인 회의보다 식별이 먼저입니다.",
+        "title": "이탈 발견 직후 대응",
+        "bad": {
+          "label": "현장에서 흔한 실수",
+          "items": [
+            "원인 회의부터 소집",
+            "라인은 그대로 가동",
+            "보류품이 섞여 이동"
+          ]
+        },
+        "good": {
+          "label": "이렇게",
+          "items": [
+            "라인 정지, 식별표 부착",
+            "격리 구역으로 이동",
+            "범위 특정 후 원인 분석"
+          ]
+        },
+        "fact_ids": [
+          "F4"
+        ]
+      },
+      {
+        "type": "flow",
+        "narration": "일지에 시각만 있고 판정 칸이 빈 경우, 범위를 못 좁힙니다. 정지·식별·격리·기록 대조, 원인은 그다음입니다.",
+        "title": "이탈 직후 5단계",
+        "steps": [
+          "정지",
+          "식별표 부착",
+          "격리 구역 이동",
+          "생산기록 대조"
+        ],
+        "fact_ids": [
+          "F5"
+        ]
+      },
+      {
+        "type": "stat",
+        "narration": "RPN은 심각도·발생도·검출도 3가지를 곱합니다. 검출 설비가 울려도 격리 기준이 없으면 점수는 그대로입니다.",
+        "label": "RPN을 곱하는 요소",
+        "value": "3개",
+        "caption": "심각도 × 발생도 × 검출도",
+        "note": "QA+ 린 생산관리 인포그래픽",
+        "fact_ids": [
+          "F2"
+        ]
+      },
+      {
+        "type": "checklist",
+        "narration": "표시 정책이 바뀌면 보류품 식별표 문구도 함께 맞춰야 합니다. 라인마다 격리 구역 위치부터 표시하세요.",
+        "title": "보류 대응 비치 점검",
+        "items": [
+          "보류 식별표 양식 비치",
+          "격리 구역 바닥 표시",
+          "판정 칸 공란 일지 점검",
+          "보류 해제 권한자 지정"
+        ],
+        "fact_ids": [
+          "F1"
+        ]
+      },
+      {
+        "type": "outro",
+        "narration": "오늘 할 일은 하나, 보류 식별표 1장을 라인에 두는 것. 최신 고시와 사업장 기준은 직접 확인 후 반영하세요.",
+        "takeaway": "오늘 할 일: 라인마다 보류 식별표 1장 비치",
+        "cta": "매일 무료 자료 · 큐에이플러스 오픈채팅",
+        "fact_ids": [
+          "F1"
+        ]
+      }
+    ],
+    "cited_facts": [
+      "F1",
+      "F2",
+      "F4",
+      "F5"
+    ]
+  }
+}
