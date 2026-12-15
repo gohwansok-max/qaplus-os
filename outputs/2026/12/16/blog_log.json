@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-16",
+    "topic": "수분활성도와 수분함량 비교형",
+    "title": "식품 QC 필독: 수분함량(%)과 수분활성도(Aw) 차이 완벽 정리 및 소비기한·HACCP CCP 설정법",
+    "file": "outputs/2026/12/16/[블로그최종]_수분활성도와_수분함량_비교형.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "6960758008552858814",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
