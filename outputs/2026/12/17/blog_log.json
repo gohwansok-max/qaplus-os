@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-17",
+    "topic": "설비 오염도 검사 구간별 실시",
+    "title": "설비 오염도 검사, 매번 찍던 곳만 찍나요? 구간별(Zone 1~4) 포인트 설정과 유효성 검증 완벽 실무",
+    "file": "outputs/2026/12/17/[블로그최종]_설비_오염도_검사_구간별_실시.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "7364783935495896263",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
