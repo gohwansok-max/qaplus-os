@@ -1,11 +1,24 @@
 {
-  "pack_id": "FS-2026-12-16",
-  "collected_at_kst": "2026-12-16T06:19:51+09:00",
-  "theme": "린 생산 관리",
-  "seed_keyword": "린 생산 관리",
+  "pack_id": "FS-2026-12-17",
+  "collected_at_kst": "2026-12-17T06:19:23+09:00",
+  "theme": "일본식 생산 혁신 도구",
+  "seed_keyword": "일본식 생산 혁신 도구",
   "items": [
     {
       "fact_id": "F1",
+      "kind": "report",
+      "title": "프로포폴, ADHD치료제 오남용 방지를 위한 안전사용기준 강화",
+      "source_url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50611&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "doc_no": "",
+      "effective_date": "",
+      "quote": "프로포폴, ADHD치료제 오남용 방지를 위한 안전사용기준 강화",
+      "numbers": [],
+      "why_it_matters": "식약처 보도자료의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
+      "check_point": "'프로포폴, ADHD치료제 오남용 방지를 위한 안전사' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
+      "anonymize": false
+    },
+    {
+      "fact_id": "F2",
       "kind": "report",
       "title": "[보도참고] 식약처, 소비자단체와 식품 표시 정책 소통 간담회 개최",
       "source_url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50607&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
@@ -18,46 +31,7 @@
       "anonymize": false
     },
     {
-      "fact_id": "F2",
-      "kind": "report",
-      "title": "식약처장, ‘AI 식육 이물검출기’ 실증 현장 방문 및 간담회 개최",
-      "source_url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50601&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
-      "doc_no": "",
-      "effective_date": "",
-      "quote": "식약처장, ‘AI 식육 이물검출기’ 실증 현장 방문 및 간담회 개최",
-      "numbers": [],
-      "why_it_matters": "식약처 보도자료의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
-      "check_point": "'식약처장, ‘AI 식육 이물검출기’ 실증 현장 방문' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
-      "anonymize": false
-    },
-    {
       "fact_id": "F3",
-      "kind": "report",
-      "title": "[보도참고] 의료기기 품목 및 품목별 등급에 관한 규정 개정안 행정예고",
-      "source_url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50600&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
-      "doc_no": "",
-      "effective_date": "",
-      "quote": "[보도참고] 의료기기 품목 및 품목별 등급에 관한 규정 개정안 행정예고",
-      "numbers": [],
-      "why_it_matters": "식약처 보도자료의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
-      "check_point": "'[보도참고] 의료기기 품목 및 품목별 등급에 관한 ' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
-      "anonymize": false
-    },
-    {
-      "fact_id": "F4",
-      "kind": "report",
-      "title": "[보도참고] 알레르기 유발물질 미표시 양념육 회수 조치",
-      "source_url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50598&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
-      "doc_no": "",
-      "effective_date": "",
-      "quote": "[보도참고] 알레르기 유발물질 미표시 양념육 회수 조치",
-      "numbers": [],
-      "why_it_matters": "식약처 보도자료의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
-      "check_point": "'[보도참고] 알레르기 유발물질 미표시 양념육 회수 ' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
-      "anonymize": false
-    },
-    {
-      "fact_id": "F5",
       "kind": "notice",
       "title": "식품안전나라 2026 생산실적 보고 이용방법 매뉴얼(식품, 건강기능식품, 축산물, 위생용품)",
       "source_url": "https://www.mfds.go.kr/brd/m_74/view.do?seq=45262&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
@@ -68,11 +42,24 @@
       "why_it_matters": "식약처 고시·입법예고의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
       "check_point": "'식품안전나라 2026 생산실적 보고 이용방법 매뉴얼' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
       "anonymize": false
+    },
+    {
+      "fact_id": "F4",
+      "kind": "notice",
+      "title": "[알림] '다회용기 안심세척업소' 시범인증('26.11.30. 기준)",
+      "source_url": "https://www.mfds.go.kr/brd/m_74/view.do?seq=45260&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "doc_no": "",
+      "effective_date": "",
+      "quote": "[알림] '다회용기 안심세척업소' 시범인증('26.11.30. 기준)",
+      "numbers": [],
+      "why_it_matters": "식약처 고시·입법예고의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
+      "check_point": "'[알림] '다회용기 안심세척업소' 시범인증('26.' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
+      "anonymize": false
     }
   ],
   "sources": {
     "recall_api": false,
     "recall_rows": 0,
-    "notice_rows": 6
+    "notice_rows": 4
   }
 }
