@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-18",
+    "topic": "포충기 구조와 원리",
+    "title": "HACCP 포충기(ILT) 설치 기준과 UV-A 365nm 원리: 현장 감점 없는 방충 실무 가이드",
+    "file": "outputs/2026/12/18/[블로그최종]_포충기_구조와_원리.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "8777392385709072500",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
