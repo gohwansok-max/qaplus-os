@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-19",
+    "topic": "익스트루더의 원리",
+    "title": "식품 압출성형기(익스트루더)의 원리 완벽 가이드: 투입부터 팽화까지 4단계 메커니즘과 현장 트러블슈팅",
+    "file": "outputs/2026/12/19/[블로그최종]_익스트루더의_원리.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "3444864493362695146",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
