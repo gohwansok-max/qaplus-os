@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-17 21:27:39",
+  "last_run": "2026-12-18 21:26:59",
   "total_topics": 238,
   "infographic_dir": "G:\\내 드라이브\\02_유튜브_콘텐츠\\03_QA_플러스\\01) 오픈채팅방 무료 자료\\94_정기 발간 인포그래픽",
   "topics": [
@@ -1237,7 +1237,8 @@
       "filename": "151_QA+_시정조치와 예방조치.png",
       "infographic_path": "G:\\내 드라이브\\02_유튜브_콘텐츠\\03_QA_플러스\\01) 오픈채팅방 무료 자료\\94_정기 발간 인포그래픽\\151_QA+_시정조치와 예방조치.png",
       "drive_file_id": "1Vt6aP6IgAWASyRSzira56BBWlkYo2EeD",
-      "status": "pending"
+      "status": "completed",
+      "rendered_file": "outputs/videos/2026-12-19_시정조치와_예방조치_hyperframes_shorts.mp4"
     },
     {
       "id": 152,
