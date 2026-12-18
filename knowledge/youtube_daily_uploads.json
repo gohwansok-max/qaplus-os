@@ -680,6 +680,13 @@
       "title": "[HACCP 실무] 제조 현장 문제 해결을 위한 5G | 큐에이플러스",
       "privacy_status": "private",
       "uploaded_at_kst": "2026-12-18T06:27:44+09:00"
+    },
+    "2026-12-19": {
+      "status": "uploading",
+      "privacy_status": "private",
+      "run_id": "50390217181",
+      "topic": "시정조치와 예방조치",
+      "reserved_at_kst": "2026-12-19T06:27:05+09:00"
     }
   }
 }
