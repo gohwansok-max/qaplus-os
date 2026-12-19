@@ -1,0 +1,113 @@
+{
+  "story_id": "20261219212011088254-c9c260a0",
+  "topic": "식품공장 7대 낭비요소",
+  "story_angle": "audit-defense",
+  "generation_mode": "claude_cli",
+  "renderer": "remotion",
+  "script_fingerprint": "252c0cb77c9fd88f3889fccaf110373a85eaa39245f4f09a3ea83e3f3c2fe01f",
+  "official_sources": [],
+  "source_count": 0,
+  "infographic_id": null,
+  "infographic_chars": 0,
+  "fact_sheet_pack": "FS-2026-12-20",
+  "fact_sheet_seed": "식품공장 7대 낭비요소",
+  "cited_facts": [
+    "F1",
+    "F2",
+    "F3",
+    "F5"
+  ],
+  "script_prompt": "v2_fact_cited",
+  "generated_at": "2026-12-20T06:20:34+09:00",
+  "review_note": "게시 전 최신 고시 원문·사업장 유효성 평가·표현 적정성을 최종 확인하세요.",
+  "script": {
+    "badge": "심사 대응",
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "7대 낭비 기록, 근거 문서명을 몇 개 적으셨나요?",
+        "kicker": "심사 질문 1순위",
+        "headline": "7대 낭비 기록\n근거는 몇 개?",
+        "sub": "근거 문서명 칸 점검",
+        "fact_ids": [
+          "F3"
+        ]
+      },
+      {
+        "type": "stat",
+        "narration": "2026 생산실적 보고 매뉴얼의 수치와 낭비 기록 수치가 다르면, 심사원이 그 차이부터 묻습니다.",
+        "label": "생산실적 보고 매뉴얼 기준 연도",
+        "value": "2026",
+        "caption": "낭비 기록 수치와 신고 수치를 같은 기준으로 맞추기",
+        "note": "식품안전나라",
+        "fact_ids": [
+          "F5"
+        ]
+      },
+      {
+        "type": "compare",
+        "narration": "알레르기 미표시 회수 같은 불량·재작업 낭비는 표시 도안 문서명까지 같이 적어 둡니다.",
+        "title": "낭비 기록, 이렇게 달라요",
+        "bad": {
+          "label": "현장에서 흔한 실수",
+          "items": [
+            "낭비 건수만 적고 끝",
+            "근거 칸이 공란"
+          ]
+        },
+        "good": {
+          "label": "이렇게",
+          "items": [
+            "건마다 근거 문서명 기재",
+            "내부 기준은 내부 기준 표기"
+          ]
+        },
+        "fact_ids": [
+          "F3"
+        ]
+      },
+      {
+        "type": "flow",
+        "narration": "식약처 보도참고 같은 신규 건은 담당자 1명이 관리계획서 반영 여부까지 대조해 둡니다.",
+        "title": "근거 질문 대응 3단계",
+        "steps": [
+          "낭비 항목 제시",
+          "근거 문서명 제시",
+          "신규 고시 대조"
+        ],
+        "fact_ids": [
+          "F1",
+          "F2"
+        ]
+      },
+      {
+        "type": "checklist",
+        "narration": "일지에 낭비 7종마다 근거 문서명 칸을 만들고, 법령 근거가 없으면 내부 기준이라고 적습니다.",
+        "title": "낭비 기록표 점검 3가지",
+        "items": [
+          "낭비 7종마다 근거 칸",
+          "법령 근거 없으면 내부 기준",
+          "담당자 1명 지정"
+        ],
+        "fact_ids": [
+          "F5"
+        ]
+      },
+      {
+        "type": "outro",
+        "narration": "오늘 할 일은 하나, 낭비 기록표에 근거 문서명 칸을 추가하는 겁니다. 최신 고시와 사업장 기준은 꼭 확인하세요.",
+        "takeaway": "오늘 낭비 기록표에\n근거 문서명 칸 추가",
+        "cta": "매일 무료 자료 · 큐에이플러스 오픈채팅",
+        "fact_ids": [
+          "F5"
+        ]
+      }
+    ],
+    "cited_facts": [
+      "F1",
+      "F2",
+      "F3",
+      "F5"
+    ]
+  }
+}
