@@ -692,11 +692,14 @@
       "uploaded_at_kst": "2026-12-19T06:27:05+09:00"
     },
     "2026-12-20": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "50540814439",
+      "video_id": "bh1Vk-pTvXY",
+      "url": "https://youtube.com/shorts/bh1Vk-pTvXY",
       "topic": "식품공장 7대 낭비요소",
-      "reserved_at_kst": "2026-12-20T06:24:32+09:00"
+      "title": "[HACCP 실무] 식품공장 7대 낭비요소 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-20T06:24:32+09:00"
     }
   }
 }
