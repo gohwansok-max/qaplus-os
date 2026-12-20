@@ -702,11 +702,14 @@
       "uploaded_at_kst": "2026-12-20T06:24:32+09:00"
     },
     "2026-12-21": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "50681109953",
+      "video_id": "PuuS29VMGLg",
+      "url": "https://youtube.com/shorts/PuuS29VMGLg",
       "topic": "PDCA 사이클",
-      "reserved_at_kst": "2026-12-21T06:25:45+09:00"
+      "title": "[HACCP 실무] PDCA 사이클 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-21T06:25:45+09:00"
     }
   }
 }
