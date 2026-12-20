@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-19 21:24:27",
+  "last_run": "2026-12-20 21:25:40",
   "total_topics": 238,
   "infographic_dir": "G:\\내 드라이브\\02_유튜브_콘텐츠\\03_QA_플러스\\01) 오픈채팅방 무료 자료\\94_정기 발간 인포그래픽",
   "topics": [
@@ -1255,7 +1255,8 @@
       "filename": "153_QA+_PDCA 사이클.png",
       "infographic_path": "G:\\내 드라이브\\02_유튜브_콘텐츠\\03_QA_플러스\\01) 오픈채팅방 무료 자료\\94_정기 발간 인포그래픽\\153_QA+_PDCA 사이클.png",
       "drive_file_id": "1epLXneh_rJELQkk2qwVr677xhNSRVVxg",
-      "status": "pending"
+      "status": "completed",
+      "rendered_file": "outputs/videos/2026-12-21_PDCA_사이클_hyperframes_shorts.mp4"
     },
     {
       "id": 154,

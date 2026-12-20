@@ -1,0 +1,128 @@
+{
+  "story_id": "20261220212026130669-383a6633",
+  "topic": "PDCA 사이클",
+  "story_angle": "audit-defense",
+  "generation_mode": "claude_cli",
+  "renderer": "remotion",
+  "script_fingerprint": "c8ff9c342ebe91ebb7912d0a912f90d32e403d111dab967ea61a49e171e99126",
+  "official_sources": [
+    {
+      "title": "식품의약품안전처>법령/자료>법령정보>고시훈령예규>고시...",
+      "url": "https://www.mfds.go.kr/brd/m_211/view.do?seq=14877",
+      "snippet": "Feb 18, 2025 · 「식품 및 축산물 안전관리인증기준」일부개정고시 (식약처 고시 제2025-8호, 2025. 2.18.)를 반영한 고시 전문입니다. AND, OR NOT, Exact Phrase (구검색), Order Preserving (순차검색)을 사용하여 검색을 한다. 현재 페이지의 내용에 만족하십니까?"
+    },
+    {
+      "title": "식품 및 축산물 안전관리인증기준 > 행정규칙 | 국가법령정보센터",
+      "url": "https://law.go.kr/행정규칙/식품+및+축산물+안전관리인증기준",
+      "snippet": "Aug 11, 2026 · \"글로벌 식품안전관리 시스템\"이란 안전관리인증기준 (HACCP) 적용업소가 원료에서부터 제조ㆍ가공ㆍ조리ㆍ선별ㆍ처리ㆍ포장ㆍ소분ㆍ보관ㆍ유통ㆍ판매에 이르기까지 모든 과정에서 고의적, 의도적인 식품안전사고 발생을 예방하기 위하여 안전관리인증기준 ..."
+    },
+    {
+      "title": "행정규칙 > 식품 및 축산물 안전관리인증기준 | 국가법령정보센터",
+      "url": "https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000254738",
+      "snippet": "Feb 18, 2025 · \"안전관리인증기준 (HACCP) 적용업소\"란「식품위생법」, 「건강기능식품에 관한 법률」에 따라 안전관리인증기준 (HACCP)을 적용ㆍ준수하여 식품을 제조ㆍ가공ㆍ조리ㆍ소분ㆍ유통ㆍ판매하는 업소와「축산물 위생관리법」에 따라 안전관리인증기준 (HACCP)을 ..."
+    }
+  ],
+  "source_count": 3,
+  "infographic_id": null,
+  "infographic_chars": 0,
+  "fact_sheet_pack": "FS-2026-12-21",
+  "fact_sheet_seed": "PDCA 사이클",
+  "cited_facts": [
+    "F1",
+    "F3",
+    "F5"
+  ],
+  "script_prompt": "v2_fact_cited",
+  "generated_at": "2026-12-21T06:21:02+09:00",
+  "review_note": "게시 전 최신 고시 원문·사업장 유효성 평가·표현 적정성을 최종 확인하세요.",
+  "script": {
+    "badge": "심사 방어 · PD",
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "고시 제2025-8호, 심사관이 번호부터 묻습니다.",
+        "kicker": "심사 방어",
+        "headline": "근거 고시\n번호 있나요?",
+        "sub": "PDCA Check 칸",
+        "fact_ids": [
+          "F5"
+        ]
+      },
+      {
+        "type": "stat",
+        "narration": "Check 칸에 「식품 및 축산물 안전관리인증기준」 제2025-8호, 2025년 2월 18일 개정분을 적어 두세요.",
+        "label": "Check 칸에 적을 근거",
+        "value": "제2025-8호",
+        "caption": "2025. 2.18. 일부개정",
+        "note": "식약처 고시 · 안전관리인증기준",
+        "fact_ids": [
+          "F1"
+        ]
+      },
+      {
+        "type": "flow",
+        "narration": "개정 알림이 뜨면 Plan 기준서부터 Act 개정까지 한 바퀴 돌리고, 일자를 남깁니다.",
+        "title": "개정 알림 → 기록 한 바퀴",
+        "steps": [
+          "Plan: 기준서에 근거 기재",
+          "Do: 일지에 기록",
+          "Check: 개정·보도 대조",
+          "Act: 기준서 개정·서명"
+        ],
+        "fact_ids": [
+          "F5"
+        ]
+      },
+      {
+        "type": "compare",
+        "narration": "일지에 시각만 있고 근거 칸이 빈 상태면 Check가 빈 겁니다.",
+        "title": "Check 칸 비교",
+        "bad": {
+          "label": "현장에서 흔한 실수",
+          "items": [
+            "시각만 적고 근거 칸 공란",
+            "'내부 기준'이라고만 기재"
+          ]
+        },
+        "good": {
+          "label": "이렇게",
+          "items": [
+            "근거 칸에 고시 번호·개정일",
+            "대조 일자와 담당자 서명"
+          ]
+        },
+        "fact_ids": [
+          "F3"
+        ]
+      },
+      {
+        "type": "checklist",
+        "narration": "알레르기 미표시 회수 사례와 2026 생산실적 보고 매뉴얼, 두 건을 이번 주 기준서에 대조합니다.",
+        "title": "이번 주 대조 2건",
+        "items": [
+          "알레르기 미표시 회수 → 표시 도안",
+          "2026 생산실적 보고 → 보고 절차",
+          "대조 결과를 Check 칸에 기재"
+        ],
+        "fact_ids": [
+          "F3",
+          "F5"
+        ]
+      },
+      {
+        "type": "outro",
+        "narration": "오늘 할 일은 Check 칸에 근거 고시 번호 1개 적기입니다. 최신 고시와 사업장 기준을 확인하세요.",
+        "takeaway": "오늘 Check 칸에 근거 고시 번호 1개 적기",
+        "cta": "매일 무료 자료 · 큐에이플러스 오픈채팅",
+        "fact_ids": [
+          "F1"
+        ]
+      }
+    ],
+    "cited_facts": [
+      "F1",
+      "F3",
+      "F5"
+    ]
+  }
+}
