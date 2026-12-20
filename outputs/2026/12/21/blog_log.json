@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-21",
+    "topic": "와류 세척기의 원리",
+    "title": "와류 세척기 작동 원리 완벽 해설: 엽채류 갈변·모래·진딧물 클레임을 잡는 유체역학 세척 노하우",
+    "file": "outputs/2026/12/21/[블로그최종]_와류_세척기의_원리.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "5804975795909814860",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
