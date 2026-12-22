@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-23",
+    "topic": "자석봉의 용도와 원리",
+    "title": "\"금속검출기 있는데 자석봉도 필요할까?\" 20년 차 품질선배가 정리한 자석봉의 용도, 원리 및 관리 실무 가이드",
+    "file": "outputs/2026/12/23/[블로그최종]_자석봉의_용도와_원리.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "2561048691784871556",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
