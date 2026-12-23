@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-24",
+    "topic": "UHT살균기와 판형열교환기 혼합성 시스템",
+    "title": "UHT 살균기와 판형열교환기(PHE) 차압(Differential Pressure) 제어로 교차오염 완벽 차단하는 실무 엔지니어링 가이드",
+    "file": "outputs/2026/12/24/[블로그최종]_UHT살균기와_판형열교환기_혼합성_시스템.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "9146003890413630323",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
