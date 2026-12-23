@@ -732,11 +732,14 @@
       "uploaded_at_kst": "2026-12-23T06:28:56+09:00"
     },
     "2026-12-24": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "51440163598",
+      "video_id": "ppyMB93k5sA",
+      "url": "https://youtube.com/shorts/ppyMB93k5sA",
       "topic": "구연산의 기능",
-      "reserved_at_kst": "2026-12-24T06:27:54+09:00"
+      "title": "[HACCP 실무] 구연산의 기능 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-24T06:27:54+09:00"
     }
   }
 }
