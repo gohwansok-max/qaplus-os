@@ -1,0 +1,89 @@
+{
+  "story_id": "20261223212208793848-6b711e5b",
+  "topic": "구연산의 기능",
+  "story_angle": "response-window",
+  "generation_mode": "claude_cli",
+  "renderer": "remotion",
+  "script_fingerprint": "2fabdf0fed7726557516cb9419897c03099089639e2dbd057433aee4ae656f37",
+  "official_sources": [],
+  "source_count": 0,
+  "infographic_id": 156,
+  "infographic_chars": 783,
+  "fact_sheet_pack": "FS-2026-12-23",
+  "fact_sheet_seed": "구연산의 기능",
+  "cited_facts": [],
+  "script_prompt": "v1",
+  "generated_at": "2026-12-24T06:23:53+09:00",
+  "review_note": "게시 전 최신 고시 원문·사업장 유효성 평가·표현 적정성을 최종 확인하세요.",
+  "script": {
+    "badge": "이탈 초동대응",
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "배합 후 pH가 목표를 벗어났다면, 뭐부터 하시겠어요?",
+        "kicker": "현장 대응",
+        "headline": "pH가 벗어났다\n첫 행동은?",
+        "sub": "원인 추정보다 먼저 할 일"
+      },
+      {
+        "type": "compare",
+        "narration": "구연산 투입 실수겠지, 하고 짐작부터 하면 늦습니다. 어떤 제품이 영향을 받았는지부터 잡으세요.",
+        "title": "이탈 직후, 순서가 다릅니다",
+        "bad": {
+          "label": "흔한 실수",
+          "items": [
+            "투입 실수라고 바로 단정",
+            "맛만 보고 작업 계속"
+          ]
+        },
+        "good": {
+          "label": "이렇게",
+          "items": [
+            "영향받은 제품부터 식별",
+            "보류하고 격리"
+          ]
+        }
+      },
+      {
+        "type": "flow",
+        "narration": "해당 배치에 보류 표시를 하고, 정상품과 섞이지 않게 따로 두세요. 품명, 제조번호, 수량도 바로 적습니다.",
+        "title": "먼저 제품을 붙잡기",
+        "steps": [
+          "해당 배치 식별",
+          "보류 표시",
+          "정상품과 분리",
+          "품명·번호·수량 기록"
+        ]
+      },
+      {
+        "type": "checklist",
+        "narration": "범위는 마지막 정상 확인 이후부터 봅니다. 이미 포장했거나 창고로 간 물량도 빠짐없이 추적하세요.",
+        "title": "영향 범위 확인",
+        "items": [
+          "마지막 정상 확인 시점",
+          "이후 생산한 배치",
+          "포장 완료품",
+          "창고 이동·출고 물량"
+        ]
+      },
+      {
+        "type": "checklist",
+        "narration": "격리한 뒤에 pH, 쉽게 말하면 산성의 정도를 다시 재세요. 계량 기록, 투입 누락, 측정기 교정 상태도 대조합니다.",
+        "title": "격리 후 원인 확인",
+        "items": [
+          "pH 재측정",
+          "구연산 계량 기록",
+          "투입 누락·중복 여부",
+          "측정기 교정 상태"
+        ]
+      },
+      {
+        "type": "outro",
+        "narration": "구연산은 살균제가 아니라 보조 수단입니다. 출고 판정 전에 사업장 기준과 최신 고시 원문을 꼭 확인하세요.",
+        "takeaway": "원인 추정보다 식별과 격리 먼저",
+        "cta": "매일 무료 자료 · 큐에이플러스 오픈채팅"
+      }
+    ],
+    "cited_facts": []
+  }
+}
