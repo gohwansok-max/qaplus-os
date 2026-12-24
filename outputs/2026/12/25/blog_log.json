@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-25",
+    "topic": "AUDIT의 이해",
+    "title": "식품 AUDIT 완벽 대비법: 1자·2자·3자 감사의 차이와 심사관을 사로잡는 SQM·QCM 현장 대응 전략",
+    "file": "outputs/2026/12/25/[블로그최종]_AUDIT의_이해.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "7042493950347839173",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
