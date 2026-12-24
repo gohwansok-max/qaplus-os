@@ -742,11 +742,14 @@
       "uploaded_at_kst": "2026-12-24T06:27:54+09:00"
     },
     "2026-12-25": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "51668542154",
+      "video_id": "dO-JZc8AUVc",
+      "url": "https://youtube.com/shorts/dO-JZc8AUVc",
       "topic": "PPM계산 핵심 공식",
-      "reserved_at_kst": "2026-12-25T06:26:45+09:00"
+      "title": "[HACCP 실무] PPM계산 핵심 공식 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-25T06:26:45+09:00"
     }
   }
 }
