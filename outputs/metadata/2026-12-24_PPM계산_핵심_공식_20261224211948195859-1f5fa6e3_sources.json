@@ -1,0 +1,85 @@
+{
+  "story_id": "20261224211948195859-1f5fa6e3",
+  "topic": "PPM계산 핵심 공식",
+  "story_angle": "field-troubleshooting",
+  "generation_mode": "claude_cli",
+  "renderer": "remotion",
+  "script_fingerprint": "8324f27857b2250556a4bdfa3beb08612612de3c5445181c0f6cab6e75be86a9",
+  "official_sources": [],
+  "source_count": 0,
+  "infographic_id": 157,
+  "infographic_chars": 1516,
+  "fact_sheet_pack": "FS-2026-12-25",
+  "fact_sheet_seed": "PPM계산 핵심 공식",
+  "cited_facts": [],
+  "script_prompt": "v1",
+  "generated_at": "2026-12-25T06:22:09+09:00",
+  "review_note": "게시 전 최신 고시 원문·사업장 유효성 평가·표현 적정성을 최종 확인하세요.",
+  "script": {
+    "badge": "PPM 점검",
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "농도값이 또 튀나요? 장비보다 계산지부터 보셔야죠.",
+        "kicker": "현장 트러블",
+        "headline": "농도값이 또 튄다\n장비 탓일까?",
+        "sub": "교체 전에 단위와 기준량부터"
+      },
+      {
+        "type": "flow",
+        "narration": "PPM은 쉽게 말하면 백만 개 중 1개 비율이에요. 고체는 mg/kg, 묽은 수용액은 mg/L로 기준부터 맞추세요.",
+        "title": "계산 기준부터 맞추기",
+        "steps": [
+          "시료가 고체인지 용액인지",
+          "고체: 물질 mg ÷ 시료 kg",
+          "묽은 수용액: mg ÷ L"
+        ]
+      },
+      {
+        "type": "stat",
+        "narration": "퍼센트 기록이 섞였다면 환산을 확인하세요. 1%는 10,000ppm입니다. 자릿수 하나만 밀려도 값이 튀어요.",
+        "label": "1%를 ppm으로 바꾸면",
+        "value": "10,000ppm",
+        "caption": "% 값에 10,000을 곱해 환산",
+        "note": "QA+ PPM 계산 핵심 정리"
+      },
+      {
+        "type": "compare",
+        "narration": "1ppm을 1mg/L로 보는 건 물과 밀도가 비슷한 묽은 수용액에서의 근사예요. 밀도가 다르면 직접 환산하세요.",
+        "title": "mg/L, 그대로 써도 될까?",
+        "bad": {
+          "label": "흔한 실수",
+          "items": [
+            "어떤 액체든 1ppm=1mg/L",
+            "mg·g·kg·L 섞어 계산"
+          ]
+        },
+        "good": {
+          "label": "이렇게",
+          "items": [
+            "물과 밀도가 비슷한지 확인",
+            "계산 전에 단위 통일"
+          ]
+        }
+      },
+      {
+        "type": "checklist",
+        "narration": "검산은 간단해요. 20ppm 수용액 500mL라면 20에 0.5를 곱해 용질 10mg. 투입 기록과 맞춰 보세요.",
+        "title": "조제 기록 검산하기",
+        "items": [
+          "목표 농도 20ppm = 20mg/L",
+          "부피 500mL = 0.5L",
+          "필요한 용질 = 10mg",
+          "실제 투입 기록과 대조"
+        ]
+      },
+      {
+        "type": "outro",
+        "narration": "계산이 맞는데도 이상이 반복되면 측정 과정을 점검하세요. 판정 기준은 최신 고시 원문과 사업장 기준서로 확인하시고요.",
+        "takeaway": "농도가 튀면 단위·기준량부터",
+        "cta": "매일 무료 자료 · 큐에이플러스 오픈채팅"
+      }
+    ],
+    "cited_facts": []
+  }
+}
