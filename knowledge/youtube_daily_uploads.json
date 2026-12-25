@@ -752,11 +752,14 @@
       "uploaded_at_kst": "2026-12-25T06:26:45+09:00"
     },
     "2026-12-26": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "51849283222",
+      "video_id": "BOimECJw23o",
+      "url": "https://youtube.com/shorts/BOimECJw23o",
       "topic": "PID 컨트롤러 온도 조절지시계",
-      "reserved_at_kst": "2026-12-26T06:25:09+09:00"
+      "title": "[HACCP 실무] PID 컨트롤러 온도 조절지시계 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-26T06:25:09+09:00"
     }
   }
 }
