@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-26",
+    "topic": "금속검출기의 원리와 구조",
+    "title": "왜 STS는 Fe보다 감도가 낮을까? 금속검출기 원리와 내부 구조 완벽 정리",
+    "file": "outputs/2026/12/26/[블로그최종]_금속검출기의_원리와_구조.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "8725675235595617115",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
