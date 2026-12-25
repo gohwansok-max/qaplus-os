@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-24 21:26:40",
+  "last_run": "2026-12-25 21:25:03",
   "total_topics": 238,
   "infographic_dir": "G:\\내 드라이브\\02_유튜브_콘텐츠\\03_QA_플러스\\01) 오픈채팅방 무료 자료\\94_정기 발간 인포그래픽",
   "topics": [
@@ -1300,7 +1300,8 @@
       "filename": "158_QA+_PID 컨트롤러 _ 온도 조절지시계.png",
       "infographic_path": "G:\\내 드라이브\\02_유튜브_콘텐츠\\03_QA_플러스\\01) 오픈채팅방 무료 자료\\94_정기 발간 인포그래픽\\158_QA+_PID 컨트롤러 _ 온도 조절지시계.png",
       "drive_file_id": "16yRjz8A_lXARAgulTenUaUHjSU1LtBZ6",
-      "status": "pending"
+      "status": "completed",
+      "rendered_file": "outputs/videos/2026-12-26_PID_컨트롤러_온도_조절지시계_hyperframes_shorts.mp4"
     },
     {
       "id": 159,
