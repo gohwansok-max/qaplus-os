@@ -1,8 +1,8 @@
 {
   "pack_id": "FS-2026-12-26",
-  "collected_at_kst": "2026-12-26T06:19:10+09:00",
-  "theme": "PID 컨트롤러 온도 조절지시계",
-  "seed_keyword": "PID 컨트롤러 온도 조절지시계",
+  "collected_at_kst": "2026-12-26T06:27:48+09:00",
+  "theme": "반응기 밀폐형 교반 탱크의 구조",
+  "seed_keyword": "반응기 밀폐형 교반 탱크의 구조",
   "items": [
     {
       "fact_id": "F1",
