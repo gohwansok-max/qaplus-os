@@ -762,11 +762,14 @@
       "uploaded_at_kst": "2026-12-26T06:25:09+09:00"
     },
     "2026-12-27": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "52009933136",
+      "video_id": "0UYuu8jdzBs",
+      "url": "https://youtube.com/shorts/0UYuu8jdzBs",
       "topic": "반응기 밀폐형 교반 탱크의 구조",
-      "reserved_at_kst": "2026-12-27T06:25:39+09:00"
+      "title": "[HACCP 실무] 반응기 밀폐형 교반 탱크의 구조 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-27T06:25:39+09:00"
     }
   }
 }
