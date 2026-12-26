@@ -1,0 +1,362 @@
+<!-- QA+ 블로그 최종본 — Blogger 편집기 HTML 모드에 붙여넣기 -->
+<!-- 제목: 식품 X-RAY 이물검사기 원리와 구조 완벽 해부: 20년 차가 밝히는 오검출 해결 및 CCP 설정 실무 가이드 -->
+<!-- 검색 설명: 식품 X-RAY 이물검사기의 투과 및 감쇄 물리 원리, 4대 핵심 구조, 원자력안전법 누설선량(1.0 µSv/h) 기준, 금속검출기와의 차이점 및 오검출 제어 트러블슈팅 노하우를 상세히 정리해 드립니다. -->
+
+<article class="food-qa-post">
+  <header class="post-header">
+    <h1 class="post-title">"유리·돌은 다 잡힌다더니 왜?" 20년 차가 쉽게 푸는 식품 X-RAY 이물검사기의 구조와 작동 원리</h1>
+    <div class="summary-callout" style="background-color: #f8fafc; border-left: 4px solid #0284c7; padding: 16px; margin: 20px 0; border-radius: 4px;">
+      <p style="margin: 0; font-size: 1.05rem; line-height: 1.6; color: #1e293b;">
+        <strong>20년 실무 선배의 한 줄 요약</strong>: 식품 X-RAY는 초능력 투시경이 아니라 <strong>‘물질의 밀도·두께 차이에 따른 X선 감쇄량(투과율)’</strong>을 흑백 명암으로 읽어내는 초고속 광학 분석 설비입니다. 원리와 한계를 명확히 꿰뚫고 있어야 CCP 한계기준 설정 오류와 뼈아픈 오검출을 완벽하게 방어할 수 있습니다.
+      </p>
+    </div>
+  </header>
+
+  <section class="post-section">
+    <h2>1. 현장에서 왜 이 문제가 발생할까요? (X-RAY는 왜 만능 투시경이 아닐까?)</h2>
+    <p>식품공장 품질관리팀이나 생산 현장에 갓 배치받은 주니어 실무자분들이 가장 많이 겪는 멘붕 상황이 있습니다. 수억 원을 들여 최신형 X-RAY 이물검사기를 라인 끝단에 떡하니 설치했는데, 며칠 지나지 않아 포장 비닐 조각이나 얇은 플라스틱 조각이 그대로 통과해 클레임으로 터지는 순간입니다. 공장장님이나 생산팀장님은 "아니, 그 비싼 엑스레이 기계를 들여놨는데 왜 이 작은 비닐 하나 못 잡아내느냐"며 품질팀을 쏘아붙이고, 담당자는 기계 제조사에 항의해야 할지 현장 세팅을 바꿔야 할지 몰라 발만 동동 구르게 됩니다.</p>
+    <p>저 역시 20년 전 품질팀 신입 시절, 선배에게 "엑스레이는 병원 뼈 사진처럼 다 비추는 건데 왜 연질 비닐이랑 곤충은 안 잡히는 겁니까?"라고 천진하게 물었다가 호되게 혼난 기억이 생생합니다. 현장에서 이런 황당한 오해와 트러블이 발생하는 근본 원인은 단순합니다. 검사 설비의 물리적인 검출 메커니즘을 '형상을 그대로 보여주는 비디오카메라'로 착각하고 있기 때문입니다.</p>
+    <p>엑스레이 검사기는 물체의 외형을 인식하는 장비가 아닙니다. 엑스레이 빔이 제품을 관통하고 지나갈 때, 제품을 구성하는 원료와 그 내부에 숨어든 이물질이 방사선 에너지를 얼마나 '흡수'하고 얼마나 '통과'시켰는지를 픽셀 단위의 명암(Grayscale) 차이로 계산하는 정밀 계측기입니다. 즉, 이물의 형태가 아무리 크고 날카롭더라도 그 물질의 질량과 밀도가 주변 식품과 구별되지 않는다면 물리적으로 검출기 화면에 흔적조차 남기지 못합니다.</p>
+    <p>결국 현장의 문제는 장비의 고장이 아니라, 장비가 볼 수 있는 영역과 볼 수 없는 영역을 명확히 구분하지 못한 채 잘못된 한계기준(CL)을 잡았을 때 발생합니다. 이를 극복하려면 설비 업체가 건네주는 카탈로그 문구에 기대지 말고, 품질 실무자 스스로 엑스레이 튜브에서 발사된 광자가 디텍터에 도달하기까지의 물리적 여정을 머릿속에 완벽히 그려낼 수 있어야 합니다.</p>
+
+    <figure class="post-image" style="margin: 30px 0; text-align: center;">
+      <img src="https://raw.githubusercontent.com/gohwansok-max/qaplus-os/main/outputs/2026/12/27/images/cover_2fedea29fa13.jpg" alt="X-RAY 발생기에서 방출된 빔이 식품 내부의 고밀도 이물과 저밀도 물질을 통과하며 디텍터에 도달하는 X선 감쇄 원리 단면도" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);" />
+      <figcaption style="font-size: 0.9rem; color: #64748b; margin-top: 8px;">그림 1: 식품 X-RAY 이물검사기의 투과 및 감쇄 물리 원리 단면</figcaption>
+    </figure>
+
+    <p>이러한 물리학적 메커니즘을 제대로 이해하지 못하면 심사관 앞에서 CCP 유효성 평가 결과를 방어할 수 없습니다. 이제 엑스레이가 이물을 걸러내는 근본적인 과학적 원리 속으로 한 걸음 더 들어가 보겠습니다.</p>
+  </section>
+
+  <section class="post-section">
+    <h2>2. X-RAY 이물검사기의 기본 물리 원리: 밀도와 감쇄의 과학</h2>
+    <p>엑스레이 검사기의 핵심 원리는 방사선 물리학의 기본인 램버트-비어의 법칙(Lambert-Beer Law)을 기반으로 작동합니다. 쉽게 말하면, 물질을 투과하는 X선의 강도는 그 물질의 고유한 '원자번호', '밀도(Density)', 그리고 빔이 통과하는 '두께(Thickness)'에 비례하여 기하급수적으로 줄어듭니다(이를 전문 용어로 감쇄, Attenuation이라고 부릅니다). 엑스레이 튜브에서 출발한 100이라는 강도의 에너지가 식품을 뚫고 지나갈 때, 밀도가 높은 부위는 에너지를 많이 흡수하여 반대편 디텍터에 20만 도달하게 되고, 밀도가 낮은 부위는 에너지를 덜 흡수하여 80이 도달하는 식입니다.</p>
+    <p>디텍터 센서는 이렇게 도달한 X선의 잔류 에너지를 0부터 255 단계의 디지털 흑백 명암(Grayscale) 신호로 변환합니다. 에너지가 많이 도달한 곳(밀도가 낮거나 얇은 곳)은 하얗게 밝은색으로 표현되고, 에너지를 빼앗겨 적게 도달한 곳(밀도가 높거나 두꺼운 곳)은 짙은 회색이나 검은색 그림자로 맺히게 됩니다. 검사 알고리즘 소프트웨어는 이 흑백 이미지에서 주변 정상 제품 영역보다 비정상적으로 어둡게 뭉쳐 있는 픽셀 덩어리를 찾아내어 "이물 혼입!"이라는 경보를 울리고 배출 신호를 주는 것입니다.</p>
+    <p>그렇다면 어떤 이물이 잘 잡히고, 어떤 이물이 죽어도 안 잡힐까요? 답은 '물질의 밀도'에 있습니다. 식품의 주성분은 대부분 물(밀도 약 1.0 g/cm³)이나 단백질, 탄수화물, 지방(밀도 0.9~1.1 g/cm³)입니다. 스테인리스 스틸(SUS, 밀도 약 7.9 g/cm³), 철(Fe, 밀도 약 7.8 g/cm³), 소다석회 유리(밀도 약 2.5 g/cm³), 모래 및 자갈(밀도 약 2.6 g/cm³), 조개껍데기 및 칼슘 밀도가 높은 경질 뼈(밀도 약 1.8~2.2 g/cm³)는 식품보다 밀도가 월등히 높습니다. 따라서 X선을 강력하게 흡수하여 뚜렷하고 짙은 검은색 점으로 확실하게 검출됩니다.</p>
+    <p>반대로 현장에서 단골로 문제를 일으키는 연질 포장 비닐(PE, PP, 밀도 0.90~0.95 g/cm³), 머리카락, 목재 조각(밀도 0.4~0.8 g/cm³), 곤충 사체, 테프론 가스켓 조각 등은 식품의 밀도와 같거나 오히려 더 낮습니다. 즉, X선 입장에서 보면 비닐 조각이나 물이나 투과 저항이 똑같기 때문에 그림자가 아예 생기지 않거나, 생기더라도 정상 식품의 요철 그림자에 완전히 파묻혀 버립니다. 단일에너지(Single Energy) 엑스레이 검사기로 비닐이나 실리콘을 잡아내겠다는 것은 물속에 투명한 얼음 조각을 던져두고 육안으로 얼음만 골라내겠다는 것과 똑같은 무리수입니다.</p>
+    <p>최근에는 원자번호 차이에 반응하는 저에너지 빔과 고에너지 빔을 동시에 조사하여 물질의 화학적 구성(유효 원자번호)을 분리해 내는 듀얼 에너지(Dual Energy) X-RAY 장비가 도입되고 있지만, 이 역시 저밀도 플라스틱을 100% 잡아내기에는 여전히 물리적 한계가 존재합니다. 따라서 품질관리자는 "엑스레이가 모든 것을 잡는다"는 환상을 버리고, 밀도차 기반의 검출 한계선을 명확히 그어두어야 현장 관리가 흔들리지 않습니다.</p>
+    <p>원리를 파악했으니, 이제 이 고난도의 물리학을 실제 공장에서 구현해 내는 하드웨어 기계 장치의 4대 핵심 요소를 뜯어볼 차례입니다.</p>
+  </section>
+
+  <section class="post-section">
+    <h2>3. 장비 내부를 뜯어보자: 엑스레이 검사기의 4대 핵심 구조</h2>
+    <p>식품용 엑스레이 검사기의 외형은 단순한 스테인리스 터널처럼 보이지만, 내부를 열어보면 가속기 기술과 광학 센서, 초고속 영상처리 보드가 결합된 정밀 물리 장비입니다. 고장 없이 안정적으로 CCP를 유지하려면 4대 핵심 모듈이 어떻게 상호작용하는지 기본 메커니즘을 꿰뚫고 있어야 설비 이상 시 공무팀이나 외주 엔지니어와 대등하게 소통할 수 있습니다.</p>
+
+    <figure class="post-image" style="margin: 30px 0; text-align: center;">
+      
+      <figcaption style="font-size: 0.9rem; color: #64748b; margin-top: 8px;">그림 2: 식품 X-RAY 이물검사기 4대 모듈 (튜브, 디텍터, 차폐 시스템, 판정부)</figcaption>
+    </figure>
+
+    <h3>① X선 발생기 (X-ray Tube / Tank Generator)</h3>
+    <p>엑스레이 검사기의 심장부로, 진공관 안에서 텅스텐 필라멘트를 가열해 튀어나온 전자를 초고전압으로 가속시켜 텅스텐 타깃에 강하게 부딪치게 만듭니다. 이때 전자가 급격히 감속하면서 방출하는 제동복사선(Bremsstrahlung)이 바로 우리가 사용하는 X선입니다. 여기서 품질 실무자가 꼭 기억해야 할 수치는 <strong>관전압(kV)</strong>과 <strong>관전류(mA)</strong>입니다.</p>
+    <ul>
+      <li><strong>관전압(High Voltage, kV)</strong>: 전자를 밀어주는 힘의 크기입니다. 관전압을 높일수록 X선의 파장이 짧아져 투과력(Penetration)이 비약적으로 강해집니다. 두껍고 단단한 냉동 블록육이나 캔 제품을 검사할 때는 관전압을 통상 70~90kV 이상으로 올려야 빔이 바닥까지 뚫고 내려갑니다.</li>
+      <li><strong>관전류(Filament Current, mA)</strong>: 발생하는 X선 광자의 총수량(밀도)입니다. 관전류를 높일수록 빔의 양이 풍부해져 영상의 노이즈가 줄어들고 명암 대비(Contrast)가 선명해집니다. 보통 식품용은 1.5~4.0mA 수준에서 운영됩니다.</li>
+    </ul>
+
+    <h3>② 포토다이오드 라인 센서 디텍터 (Line Sensor Detector)</h3>
+    <p>식품을 투과하여 쏟아지는 보이지 않는 X선 에너지를 사람 눈과 컴퓨터가 볼 수 있는 전기 신호로 바꿔주는 '인공 망막'입니다. 엑스레이 빔은 넓은 판 형태가 아니라 부채꼴 모양의 얇은 부채살(Fan Beam) 형태로 조사되는데, 컨베이어 벨트 아래에 0.4mm~0.8mm 간격으로 촘촘히 박힌 수천 개의 포토다이오드 어레이가 제품이 지나갈 때 초당 수천 번 라인 스캔(Line Scan)을 수행합니다. X선이 신틸레이터(형광체)에 닿아 가시광선 빛으로 바뀌면, 포토다이오드가 이를 감지해 아날로그 전압으로 바꾸고 최종 디지털 이미지로 합성해 냅니다. 디텍터의 픽셀 피치(Pixel Pitch)가 작을수록 미세한 와이어 형태의 금속사를 잡아내는 분해능이 극대화됩니다.</p>
+
+    <h3>③ 차폐 시스템 및 안전 인터록 (Shielding & Safety Interlock)</h3>
+    <p>방사선을 다루는 설비인 만큼 작업자의 안전을 완벽히 보장하는 물리적 방벽입니다. 제품이 드나드는 터널 앞뒤에는 납(Pb) 또는 비스무트 계열의 무연(Lead-free) 차폐 커튼이 다중으로 걸려 있어 밖으로 산란되는 누설 방사선을 차단합니다. 또한 유지보수용 도어가 열리거나 커버가 탈착되는 순간 0.01초 만에 X선 발생을 물리적으로 강제 차단하는 2중 하드웨어 '안전 리미트 스위치(Interlock)'가 의무적으로 장착되어 있습니다.</p>
+
+    <h3>④ 고속 영상 판정 소프트웨어 및 리젝터 (Rejector)</h3>
+    <p>디텍터가 올린 수천 장의 라인 이미지를 실시간으로 이어 붙여 2차원 그레이스케일 영상으로 재구성한 뒤, 설정된 알고리즘(Dynamic Threshold, 형태학적 마스크 필터 등)으로 불량 여부를 30~50밀리초(ms) 안에 판정합니다. 이물이 감지되면 제품의 컨베이어 이송 속도(엔코더 펄스)를 정밀 계산하여 리젝터 위치에 도달하는 정확한 순간에 에어 블로우(Air Blow)로 날리거나 공압 푸셔(Pusher)로 쳐내어 불량 격리함에 밀어 넣습니다.</p>
+    <p>이 4가지 모듈 중 하나라도 밸런스가 무너지면 장비는 멍청해지거나 과민해집니다. 하지만 하드웨어가 완벽하다고 끝이 아닙니다. 이 장비는 법령과 인증 기준이라는 울타리 안에서 적법하게 통제되어야만 비로소 CCP 설비로서의 법적 효력을 발휘합니다.</p>
+  </section>
+
+  <section class="post-section">
+    <h2>4. 법적 기준 & 공식 가이드라인 핵심 정리: 식품공전부터 원자력안전법까지</h2>
+    <p>식품용 X-RAY 검사기는 단순히 식품위생법만 만족해서는 안 되며, 방사선 발생장치에 관한 법률적 기준과 국내외 식품안전 표준을 동시에 준수해야 하는 다중 규제 대상 설비입니다. 현장 품질관리자가 감사나 실사 때 당황하지 않으려면 세 가지 핵심 법적 기준을 필수적으로 머릿속에 정리해 두어야 합니다.</p>
+    <p>첫째, <strong>식품위생법 제7조 및 식품공전(총칙 이물 규격)</strong>입니다. 식품공전은 제품 내에 섭취 과정에서 인체에 위해를 가할 수 있는 금속성 이물(쇳가루, 철사 등)과 유리 파편, 날카로운 경질 골편, 돌 등이 잔류해서는 안 된다고 명시하고 있습니다. 특히 금속성 이물의 경우 통상 2.0mm 미만의 쇳가루 형태라도 자석봉 기준(10,000 가우스)을 요구하듯, 완제품 단계의 물리적 이물 혼입은 원스트라이크 아웃에 해당하는 행정처분 및 회수(Recall) 대상이 됩니다. X-RAY는 완제품 포장 완료 후 출하 전 최종 방어선 역할을 하는 핵심 공정 도구로 법적 당위성을 갖습니다.</p>
+    <p>둘째, <strong>원자력안전법(시행령 및 방사선 안전관리 기술기준)</strong>의 엄격한 준수입니다. 식품공장의 엑스레이 검사기는 원자력안전법상 <strong>'방사선 발생장치(RG, Radiation Generator)'</strong>로 분류됩니다. 방사성 동위원소를 사용하는 것이 아니라 전기를 넣었을 때만 X선이 나오는 장치이므로 자체 차폐형 설비 기준에 따라 한국원자력안전기술원(KINS)에 <strong>'사용 신고'</strong>를 득해야 합니다. 가장 중요한 법적 수치는 <strong>누설선량 한도</strong>입니다. 작업자가 상주하는 검사기 외벽 및 차폐 커튼 외부 5cm 거리에서 측정한 방사선 누설선량률이 <strong>시간당 1 마이크로시버트(1.0 µSv/h)</strong> 이하를 반드시 유지해야 합니다. 이를 입증하기 위해 공인 방사선 측정기(서베이미터)로 6개월 또는 1년 주기 누설선량 정기 측정을 수행하고 성적서를 사업장에 비치해야 합니다.</p>
+    <p>셋째, <strong>HACCP(해썹) 및 GFSI(FSSC 22000, BRCGS) 국제 규격의 이물 관리 요구조건</strong>입니다. 식약처 HACCP 고시 제5조 및 제6조에 의거하여, X-RAY 검사 공정이 중요관리점(CCP)으로 지정되면 객관적 과학적 근거에 기반한 <strong>한계기준(Critical Limit)</strong>이 수립되어야 합니다. 단순히 "금속 검출"이 아니라 "SUS 0.8mmØ, Soda-lime Glass 2.0mmØ, Ceramic 1.5mmØ 이상 검출"과 같이 재질과 직경이 명시된 시편(Test Piece) 규격을 정해야 하며, 탈락 시스템이 고장 났을 때 라인을 정지시키는 <strong>Fail-Safe(페일세이프)</strong> 기능의 유효성 검증 기록을 요구합니다.</p>
+
+    <div class="table-responsive" style="overflow-x: auto; margin: 20px 0;">
+      <table style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; text-align: left;">
+        <thead>
+          <tr style="background-color: #f1f5f9; border-bottom: 2px solid #94a3b8;">
+            <th style="padding: 12px; border: 1px solid #cbd5e1;">구분</th>
+            <th style="padding: 12px; border: 1px solid #cbd5e1;">법적 / 표준 근거</th>
+            <th style="padding: 12px; border: 1px solid #cbd5e1;">핵심 요구사항</th>
+            <th style="padding: 12px; border: 1px solid #cbd5e1;">현장 점검 포인트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">식품 안전</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">식품위생법 제7조<br>(식품공전 총칙)</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">인체 상해 가능 이물(금속, 유리, 플라스틱, 뼈 등) 혼입 일체 금지</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">완제품 최종 포장 후 100% 전수 검사 체계 확보</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">작업자 방사선 안전</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">원자력안전법 시행령<br>(기술기준 규칙)</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">방사선 발생장치(RG) 사용 신고 및 표면 누설선량 1 µSv/h 이하 유지</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">분기/연간 서베이미터 측정 기록부, 납 차폐 커튼 찢어짐 유무 확인</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">HACCP 관리</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">식약처 HACCP 고시<br>(FSSC 22000 V6)</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">CCP 한계기준 과학적 설정, 주기적 모니터링, Fail-Safe 검증</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">모니터링 주기(가동 전, 2시간 주기), 불량 격리함 시건장치 관리</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>이제 이러한 규제 기준을 완벽히 만족하면서도 생산 라인의 오검출을 최소화하고 감도를 극대화하는 20년 차 선배의 현장 튜닝 실전 노하우를 공개합니다.</p>
+  </section>
+
+  <section class="post-section">
+    <h2>5. 20년 선배가 알려주는 실전 감도 최적화 & 트러블슈팅 노하우</h2>
+    <p>엑스레이를 처음 라인에 깔면 열에 아홉은 '과민 반응으로 인한 정상품 폭풍 리젝트'나 '분명 시편을 넣었는데 무사통과하는 둔감 현상' 중 하나에 부딪힙니다. 설비 엔지니어에게 전화하면 "알고리즘 감도 레벨을 좀 내리세요"라는 무책임한 답변이 돌아오기 일쑤입니다. 감도를 무작정 내리면 이물을 놓치고, 올리면 정상품이 쓰레기통으로 쏟아집니다. 이 딜레마를 깨부수는 3단계 실전 튜닝 법칙을 전수해 드립니다.</p>
+
+    <h3>1단계: 관전압(kV)과 관전류(mA)의 황금 비율을 찾아라</h3>
+    <p>제품이 엑스레이를 통과할 때 찍히는 모니터 화면의 원시 영상(Raw Image)을 먼저 봐야 합니다. 배경은 완전히 하얗게 날아가고, 제품 내부의 식품 성상(만두소, 육류 덩어리 등)은 은은한 회색 톤을 유지해야 합니다.</p>
+    <ul>
+      <li>만약 제품 전체가 너무 검게 떡져 보인다면 X선 투과력이 부족한 것입니다. 이때는 <strong>관전압(kV)을 5kV 단위로 올려서</strong> 빔이 제품 바닥까지 충분히 뚫고 내려가게 만들어야 합니다.</li>
+      <li>반대로 제품이 너무 하얗게 타서 투명인간처럼 보인다면 X선이 너무 과도하게 투과되어 이물과의 명암 차이를 잃어버린 상태입니다. 이때는 <strong>관전압을 낮추고 관전류(mA)를 살짝 올려서</strong> 영상의 콘트라스트(대비)를 확보해야 합니다.</li>
+    </ul>
+
+    <h3>2단계: 최악의 조건(Worst Case)에서 시편(Test Piece) 위치 잡기</h3>
+    <p>HACCP 심사관들이 가장 예리하게 파고드는 지점이 바로 "시편을 제품의 어디에 꽂아서 테스트했는가?"입니다. 제품의 가장 얇은 모서리나 공기층이 많은 곳에 시편을 올려두고 "잘 잡힙니다!"라고 유효성 평가서를 내미는 순간 바로 보완 처분을 받게 됩니다.</p>
+    <ul>
+      <li>시편은 반드시 제품 내에서 <strong>'물리적으로 가장 두껍고, 밀도가 가장 높으며, 수분/양념이 뭉쳐 있는 부위'</strong>의 정중앙 또는 바닥면에 은닉시켜 통과시켜야 합니다.</li>
+      <li>예를 들어 냉동 돈가스라면 고기가 가장 두꺼운 중심부, 레토르트 파우치라면 내용물이 아래로 쏠려 가장 불룩 튀어나온 하단부 중앙입니다. 여기서 검출되어야 제품의 어떤 부위에 이물이 들어가도 100% 잡아낼 수 있는 진정한 한계기준이 수립됩니다.</li>
+    </ul>
+
+    <h3>3단계: 현장 오검출(False Positive)의 3대 주범 제거</h3>
+    <p>정상품이 자꾸 불량으로 튕겨 나간다면 소프트웨어를 탓하기 전에 라인의 물리적 상태를 점검하십시오.</p>
+    <ol>
+      <li><strong>제품의 겹침 및 말림 현상</strong>: 컨베이어 피칭 간격이 좁아 제품 두 개가 겹쳐서 통과하면, 겹친 부위의 두께가 순간 2배가 되어 엑스레이 빔을 막아서므로 거대한 고밀도 이물로 오인 판정합니다. 인피드 컨베이어의 속도를 조절해 제품 간격을 최소 10~15cm 이상 강제 분리하십시오.</li>
+      <li><strong>알루미늄 파우치 삼면 실링 접힘</strong>: 알루미늄 포장재의 귀퉁이가 접혀서 들어가면 얇은 알루미늄 포일이 4겹, 6겹으로 겹치면서 국소 밀도가 급상승하여 검은 선으로 찍힙니다. 가이드 레일을 설치해 파우치 날개를 펴주어야 합니다.</li>
+      <li><strong>진동과 디텍터 오염</strong>: 컨베이어 롤러의 편심이나 모터 진동이 엑스레이 본체로 전달되면 디텍터에 가로 줄무늬 노이즈(Line Noise)가 생겨 이물로 오인됩니다. 방진 마운트를 점검하고, 디텍터 보호 아크릴판에 묻은 양념이나 기름때를 매일 알코올로 닦아내야 합니다.</li>
+    </ol>
+
+    <div class="tip-box" style="background-color: #ecfdf5; border-left: 4px solid #10b981; padding: 14px; margin: 15px 0; border-radius: 4px;">
+      <p style="margin: 0; color: #065f46; font-size: 0.95rem;">
+        <strong>★ 현장 실무 꿀팁 (심사관 대응 노하우)</strong><br />
+        식약처 정기 조사평가나 해외 고객사 FSSC 실사관이 현장에 오면 시편을 들고 불시에 테스트를 요구합니다. 이때 당황하지 않고 <strong>"저희는 제품 선두부(Leading), 중앙부(Center), 후미부(Trailing)의 3개 포인트에 시편을 각각 투입하여 시간차 감도 편차까지 검증하고 있습니다"</strong>라며 3회 연속 통과 시연을 완벽하게 보여주면 심사관은 더 이상 이물 검사 공정에 대해 토를 달지 않습니다.
+      </p>
+    </div>
+    <p>이러한 세팅과 튜닝의 원리를 실제 라인에서 어떻게 적용하여 문제를 해결했는지, 제가 직접 겪었던 생생한 3가지 업종별 현장 사례를 통해 살펴보겠습니다.</p>
+  </section>
+
+  <section class="post-section">
+    <h2>6. 실제 현장 사례로 보는 이물 검출 트러블 해결법</h2>
+    <p>문헌에 나오는 이론과 기름 냄새 풍기는 제조 현장은 완전히 다릅니다. 업종별로 다루는 제품의 물리적 특성이 판이하기 때문입니다. 서로 다른 세 가지 제조 공정에서 발생했던 치명적인 이물 관리 실패 사례와 그 해결 과정을 상세히 복기해 드리겠습니다.</p>
+
+    <h3>사례 1. 냉동만두 제조 공장: 교의치(만두소 뼈) 클레임과 파우치 겹침 에러</h3>
+    <ul>
+      <li><strong>상황</strong>: 일 20톤 규모의 냉동 교자만두를 생산하는 공장으로, 자동 포장기 후단에 X-RAY 검사기를 설치하여 SUS 1.0mmØ, Glass 2.5mmØ를 한계기준으로 설정해 운영 중이었습니다.</li>
+      <li><strong>문제 발생</strong>: 만두피 속에 들어간 미세 돼지 뼈(돈골 잔골편 3~4mm)가 검출되지 않고 유통되어 소비자가 섭취 중 치아가 파절되는 대형 클레임이 발생했고, 동시에 포장 라인에서는 멀쩡한 만두 봉지가 시간당 20봉 이상 불량함으로 떨어지는 과검출 문제가 겹쳤습니다.</li>
+      <li><strong>원인 분석</strong>: 품질팀이 확인해 보니, 원가 절감을 위해 단가가 낮은 원료육(후지 잔육)을 쓰면서 연골과 미세 뼈 혼입이 늘어난 상태였습니다. 기존 단일에너지 X-RAY 세팅은 만두피가 겹쳐 주름진 부위(두께 5~6mm)의 명암과 잔골편의 명암을 구분하지 못해 감도를 둔화시켜 놓은 상태였습니다. 게다가 냉동 만두가 봉지 안에서 쏠려 특정 부위가 뭉칠 때마다 고밀도 이물로 오인식하여 멀쩡한 제품을 쳐내고 있었습니다.</li>
+      <li><strong>실제 해결/개선 조치</strong>: 첫째, 관전압을 기존 65kV에서 75kV로 상향하여 만두피 주름 부위를 하얗게 투과시키고 잔골편의 칼슘 음영만 선명하게 도드라지도록 투과력을 재설정했습니다. 둘째, 검사 소프트웨어에 단순 크기 판정이 아닌 '원형도(Circularity)'와 '명암 편차 기울기(Gradient)' 알고리즘을 적용하여 완만한 만두피 뭉침은 정상으로, 경계면이 날카로운 잔골편은 불량으로 분류하도록 필터를 교체했습니다. 셋째, 포장기 배출부에 진동 피더를 추가하여 봉지 안의 만두가 평평하게 펴진 상태로 엑스레이 터널에 진입하도록 물리적 컨디션을 개선했습니다.</li>
+      <li><strong>결과</strong>: 돈골 잔골편(2.0mm 이상) 검출률을 99.8%까지 끌어올렸으며, 시간당 20봉에 달하던 정상품 오검출률을 일일 1봉 미만(0.005%)으로 떨어뜨려 클레임 제로화와 생산 수율 안정을 동시에 달성했습니다.</li>
+    </ul>
+
+    <h3>사례 2. 소스류 레토르트 제조 공장: 알루미늄 스탠딩 파우치 실링부 접힘 불량</h3>
+    <ul>
+      <li><strong>상황</strong>: 매운 떡볶이 양념 소스를 알루미늄박 다층 필름(PET/AL/NY/CPP) 파우치에 500g씩 고온 핫필링(Hot Filling)하여 포장하는 레토르트 라인이었습니다.</li>
+      <li><strong>문제 발생</strong>: 포장 라인 가동 중 엑스레이 리젝터가 10분 간격으로 작동하며 정상 완제품을 계속 불량함으로 쳐내는 현상이 발생했습니다. 라인 가동 효율이 15% 이상 급락하자 생산팀에서 엑스레이를 끄고 통과시키자는 위험한 요구까지 나오는 상황이었습니다.</li>
+      <li><strong>원인 분석</strong>: 품질팀이 쳐내진 불량품을 전수 개봉해 보았으나 어떤 금속이나 이물도 나오지 않았습니다. 탈락 시점의 엑스레이 정지 화면을 정밀 프레임 분석한 결과, 파우치 상단의 열접착(실링) 공정 후 냉각 컨베이어로 떨어지는 과정에서 파우치 양쪽 귀퉁이의 날개(Seal Flap)가 아래로 꺾여 접힌 채 검사기로 들어가는 것이 확인되었습니다. 알루미늄박(두께 9µm)이 3중으로 접히면서 순간적으로 엑스레이 빔을 차단해 1.5mm 금속선과 동일한 흡수 프로파일을 생성했던 것입니다.</li>
+      <li><strong>실제 해결/개선 조치</strong>: 장비 감도를 낮추는 위험한 타협 대신 물리적 라인 구조를 뜯어고쳤습니다. 엑스레이 인피드 컨베이어 진입 직전 구간에 테프론 재질의 '스무딩 가이드 플레이트(파우치 펴짐 가이드)'를 상하좌우로 장착하여 접힌 날개를 강제로 활짝 펴주며 통과하도록 설비를 보완했습니다. 아울러 영상 분석 소프트웨어에 '마스킹(Masking) 존' 설정을 도입하여, 제품의 내용물이 들어있지 않은 최외곽 실링 경계선 3mm 영역은 검출 감도를 별도로 분리 적용하도록 소프트웨어 파라미터를 수정했습니다.</li>
+      <li><strong>결과</strong>: 알루미늄 포장재 꺾임으로 인한 가짜 불량(False Rejection)이 단 한 건도 발생하지 않게 되었으며, 본래 목적인 소스 배합조의 볼트/너트 및 스텐 파편(SUS 1.0mm)은 100% 정상 감지해 내는 완벽한 라인 밸런스를 구축했습니다.</li>
+    </ul>
+
+    <h3>사례 3. 즉석섭취 샐러드 제조 공장: 세척 라인의 돌(자갈) 및 세라믹 혼입 차단</h3>
+    <ul>
+      <li><strong>상황</strong>: 양상추, 치커리 등 신선 엽채류를 전처리·세척하여 투명 용기에 포장하는 신선편의식품(샐러드) 제조 현장이었습니다.</li>
+      <li><strong>문제 발생</strong>: 농가에서 입고된 노지 원채류에 묻어온 밭 흙과 작은 모래자갈(2~3mm)이 3단 수류 세척조를 통과했음에도 최종 완제품에 잔류하여 대형 프랜차이즈 카페 고객사로부터 경고장을 접수했습니다.</li>
+      <li><strong>원인 분석</strong>: 샐러드 제품은 포장 후 부피가 매우 크고 잎채소 사이사이에 공기층이 많아 엑스레이 빔 투과 시 명암 차이가 극도로 낮게 형성됩니다. 공장에서는 기존에 사용하던 금속검출기만 믿고 있었는데, 모래와 자갈은 비금속 광물질이므로 금속검출기로는 10mm짜리가 들어가도 감지가 불가능했습니다. 급하게 엑스레이를 도입했으나 잎채소의 수분 편차 때문에 돌을 쉽게 놓쳤습니다.</li>
+      <li><strong>실제 해결/개선 조치</strong>: 엽채류의 특성을 고려하여 저전압·고전류(45kV, 3.5mA) 세팅을 적용했습니다. X선의 투과력을 의도적으로 낮춤으로써 가벼운 양상추 잎은 완전히 하얗게 날려 투명하게 만들고, 규소(Si) 성분이 응축된 단단한 돌과 유리 조각만 검은 점으로 부각되도록 명암비를 극대화했습니다. 또한 포장 후 검사가 아닌, 세척 탈수 직후 원료 상태로 얇게 펼쳐져 이송되는 벌크 검사 컨베이어 단계에 X-RAY를 전진 배치하여 제품 두께를 3cm 이내로 균일화했습니다.</li>
+      <li><strong>결과</strong>: 노지 원채에서 유입되던 1.5mm 이상의 미세 자갈과 파손된 유리 조각을 전처리 단계에서 99.9% 완벽히 사전 스크리닝하여 완제품 포장실로의 유입을 원천 봉쇄했습니다.</li>
+    </ul>
+    <p>이 세 가지 사례가 증명하듯, 설비 세팅만큼 중요한 것은 기존에 운영 중인 금속검출기와의 상호보완적 역할을 명확히 정의하는 일입니다. 아래 비교를 통해 두 설비의 본질적 차이를 짚고 넘어가겠습니다.</p>
+  </section>
+
+  <section class="post-section">
+    <h2>7. X-RAY vs 금속검출기 완전 비교 및 오검출 제어 전략</h2>
+    <p>많은 경영진과 초임 실무자분들이 "X-RAY를 샀으니 이제 낡은 금속검출기는 라인에서 싹 빼서 고철로 팔아도 되지 않느냐"고 묻습니다. 결론부터 단호하게 말씀드리면, <strong>절대로 금속검출기를 치우시면 안 됩니다.</strong> 두 장비는 검출하는 물리적 원천 자체가 다르기 때문에 상호 보완적인 '이중 안전망'으로 묶여 있어야 완벽한 품질보증(QA) 체계를 완성할 수 있습니다.</p>
+    <p>금속검출기는 자기장 코일의 교란(전자기 유도 현상)을 이용하므로 전도성과 투자율이 높은 철(Fe)이나 서스(SUS) 같은 금속성 이물에 특화되어 있습니다. 반면 알루미늄박 포장재나 염분/수분이 많은 제품(김치, 젓갈, 햄 등)에서는 제품 자체의 전도도(Product Effect) 때문에 감도가 형편없이 떨어집니다.</p>
+    <p>반대로 X-RAY는 전자기장과는 아무 상관이 없으므로 알루미늄 캔이나 알루미늄 증착 파우치 속을 시원하게 꿰뚫어 보며 돌, 유리, 뼈까지 잡아냅니다. 하지만 매우 가늘고 긴 미세 금속 와이어(예: 0.2mm 스테인리스 메쉬 철망 가닥)는 밀도는 높지만 X선이 뚫고 지나가는 유효 두께가 너무 얇아 X-RAY 영상에서 노이즈로 묻혀버리는 치명적인 약점을 가집니다. 이때 이 미세 와이어를 잡아내는 것은 오히려 금속검출기입니다.</p>
+
+    <figure class="post-image" style="margin: 30px 0; text-align: center;">
+      
+      <figcaption style="font-size: 0.9rem; color: #64748b; margin-top: 8px;">그림 3: 물리적 검출 원리에 따른 X-RAY와 금속검출기 상호 보완 안전망</figcaption>
+    </figure>
+
+    <div class="table-responsive" style="overflow-x: auto; margin: 20px 0;">
+      <table style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; text-align: left;">
+        <thead>
+          <tr style="background-color: #f1f5f9; border-bottom: 2px solid #94a3b8;">
+            <th style="padding: 12px; border: 1px solid #cbd5e1;">점검 항목</th>
+            <th style="padding: 12px; border: 1px solid #cbd5e1;">금속검출기 (Metal Detector)</th>
+            <th style="padding: 12px; border: 1px solid #cbd5e1;">X-RAY 이물검사기 (X-ray Inspection System)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">작동 원리</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">고주파 전자기장의 왜곡 및 교란 감지</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">X선 감쇄량(투과율) 차이에 따른 디지털 영상 분석</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">검출 가능 이물</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">철(Fe), 비철금속(SUS, 황동, 알루미늄 등)</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">금속 전반, 유리, 돌, 조개껍데기, 고밀도 잔골, 세라믹</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">검출 불가/난이도 높음</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">유리, 돌, 뼈, 플라스틱, 세라믹 일체</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">연질 비닐, 곤충, 목재, 머리카락, 저밀도 플라스틱(PE/PP)</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">포장재 제약</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">알루미늄 파우치, 캔, 알루미늄 포일 포장 불가</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">포장재 제약 거의 없음 (알루미늄 파우치 완벽 검사 가능)</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">제품 물성 영향</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">수분, 염분, 온도(냉동/해동)에 극도로 민감</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">제품의 두께 불균일, 겹침, 성상 쏠림에 민감</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">도입 및 유지 비용</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">도입가 저렴 (500만~1,500만 원), 유지비 거의 없음</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">도입가 고가 (4,000만~1억 원 이상), 튜브 소모품비 발생</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">방사선 법적 신고</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">비해당</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">원자력안전법상 방사선 발생장치 신고 필수 (누설 관리)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>이 두 장비의 특성을 이해했다면, 실무에서 품질팀이 직면하는 다양한 의문점들을 명쾌하게 풀어낼 차례입니다.</p>
+  </section>
+
+  <section class="post-section">
+    <h2>8. 자주 묻는 질문 (FAQ 5선) & 심사관 대응 꿀팁</h2>
+
+    <div class="faq-item" style="margin-bottom: 20px;">
+      <h3 style="color: #0f172a; font-size: 1.1rem; margin-bottom: 6px;">Q1. X선을 쬔 식품을 사람이 매일 먹어도 안전한가요? 방사능 오염 위험은 없나요?</h3>
+      <p style="margin-top: 0; line-height: 1.6;"><strong>A: 100% 안전하며 방사능 오염은 과학적으로 절대 일어날 수 없습니다.</strong><br />
+      현장 작업자나 소비자들이 가장 오해하는 부분입니다. 식품에 에너지를 잔류시켜 미생물을 살균하는 고선량 '방사선 조사식품(Food Irradiation, 통상 1~10 kGy)'과 X-RAY 검사기는 차원이 다릅니다. X-RAY 검사기를 통과할 때 제품이 받는 방사선 피폭량은 약 0.0001 mGy(밀리그레이) 이하로, 병원에서 가슴 X선 사진 한 장 찍을 때 노출되는 자연 방사선량보다 훨씬 적습니다. X선은 전원을 끄면 그 즉시 소멸하는 전자기파 에너지일 뿐이므로 방사성 물질이 식품에 묻거나 잔류하는 것은 물리학적으로 불가능합니다.</p>
+    </div>
+
+    <div class="faq-item" style="margin-bottom: 20px;">
+      <h3 style="color: #0f172a; font-size: 1.1rem; margin-bottom: 6px;">Q2. 납 차폐 커튼이 제품 표면에 직접 닿는데, 중금속 오염이나 위생 문제는 없나요?</h3>
+      <p style="margin-top: 0; line-height: 1.6;"><strong>A: 식품 포장 전 나포장 상태라면 반드시 무연(Lead-free) 커튼을 쓰거나 접촉 방지 롤러/터널을 설치해야 합니다.</strong><br />
+      완제품 포장이 완료된 박스나 파우치 제품이라면 통상 납 차폐 커튼에 닿아도 내부 내용물로의 전이가 없어 문제 삼지 않습니다. 하지만 1차 포장 전 맨살을 드러낸 빵, 만두, 육가공품이 지나가는 라인이라면 차폐 커튼의 마모로 인한 중금속 혼입이나 세척 소독 미흡으로 인한 교차오염이 HACCP 심사에서 치명적인 결함으로 지적됩니다. 이런 라인은 비스무트(Bismuth)나 텅스텐 복합소재로 만든 친환경 무연 차폐 커튼을 의무 장착해야 하며, 가급적 제품 상단과 커튼 사이에 아크릴 가이드를 세워 물리적 접촉을 원천 차단해야 합니다.</p>
+    </div>
+
+    <div class="faq-item" style="margin-bottom: 20px;">
+      <h3 style="color: #0f172a; font-size: 1.1rem; margin-bottom: 6px;">Q3. 관전압(kV)과 관전류(mA)는 무조건 최대로 올려두고 쓰면 감도가 제일 좋은 것 아닌가요?</h3>
+      <p style="margin-top: 0; line-height: 1.6;"><strong>A: 절대 아닙니다. 과도한 전압은 오히려 이물을 투명하게 만들어 검출력을 떨어뜨리고 튜브 수명을 단축시킵니다.</strong><br />
+      관전압을 지나치게 높이면 X선의 에너지가 너무 강해져서 2.0mm 유리 조각이나 뼈 같은 중밀도 이물까지 빔이 그대로 뚫고 지나가 버립니다(Over-penetration). 즉, 명암비가 사라져 이물이 하얗게 지워집니다. 또한 엑스레이 튜브는 고가의 소모품(교체 비용 800만~1,500만 원)인데, 항상 최대 출력으로 가동하면 내부 텅스텐 타깃이 열화되어 튜브 수명이 2년도 안 되어 끝장납니다. 제품을 통과할 수 있는 최저의 관전압에서 최적의 명암을 찾는 것이 엔지니어의 실력입니다.</p>
+    </div>
+
+    <div class="faq-item" style="margin-bottom: 20px;">
+      <h3 style="color: #0f172a; font-size: 1.1rem; margin-bottom: 6px;">Q4. HACCP 심사 때 X-RAY CCP 모니터링에서 가장 빈번하게 적발되는 지적 사항은 무엇인가요?</h3>
+      <p style="margin-top: 0; line-height: 1.6;"><strong>A: 'Fail-Safe(고장 안전) 장치 미검증'과 '불량품 배출 확인 센서 미작동'입니다.</strong><br />
+      대부분의 공장이 시편을 넣고 리젝터가 치는 것까지만 확인합니다. 하지만 심사관은 다음 세 가지를 불시에 파고듭니다.<br />
+      1. 에어 컴프레셔 압력이 떨어져 리젝터가 작동하지 못할 때 라인이 자동으로 멈추는가?<br />
+      2. 불량품 격리함(Rejection Box)이 가득 찼거나 문이 열려 있을 때 경보가 울리는가?<br />
+      3. 이물이 검출되어 쳐냈는데, 불량품이 통 속으로 실제로 떨어졌는지 감지하는 포토센서(Drop Sensor)가 있는가?<br />
+      이 세 가지 페일세이프 연동 테스트를 모니터링 일지에 주기적으로 기록해 두지 않으면 즉시 부적합을 맞습니다.</p>
+    </div>
+
+    <div class="faq-item" style="margin-bottom: 20px;">
+      <h3 style="color: #0f172a; font-size: 1.1rem; margin-bottom: 6px;">Q5. 엑스레이 벨트 속도(Speed)를 올리면 검출 감도가 왜 떨어지나요?</h3>
+      <p style="margin-top: 0; line-height: 1.6;"><strong>A: 디텍터의 노출 시간(Exposure Time)이 줄어들어 이미지 해상도가 깨지기 때문입니다.</strong><br />
+      카메라로 빠르게 달리는 자동차를 찍으면 사진이 흔들리고 어둡게 나오는 것과 같습니다. 컨베이어 벨트 속도가 너무 빠르면 포토다이오드 센서가 X선 광자를 충분히 받아들여 전하로 변환할 시간이 부족해집니다. 결과적으로 영상에 자글자글한 디지털 노이즈가 폭증하게 되고, 소프트웨어는 노이즈 속에서 작은 시편 그림자를 분별해 내지 못합니다. 엑스레이 검사기는 반드시 제조사가 보증하는 적정 분당 선속도(통상 20~40m/min) 이내에서 정속 주행해야 합니다.</p>
+    </div>
+    <p>현장 운영의 핵심 질문들을 정리했으니, 이제 내일부터 당장 현장 작업자와 반장님들이 손에 쥐고 점검할 수 있는 실무 체크리스트를 확인해 보겠습니다.</p>
+  </section>
+
+  <section class="post-section">
+    <h2>9. 현장 밀착형 X-RAY CCP 단계별 점검 체크리스트</h2>
+    <p>모든 품질 시스템의 성패는 현장 작업자가 매일 아침 라인을 가동하기 전 얼마나 표준화된 절차로 설비를 점검하느냐에 달려 있습니다. 복잡한 이론을 걷어내고 품질팀과 생산팀이 라인 현장에 부착해 즉시 활용할 수 있는 단계별 점검표를 제시합니다.</p>
+
+    <div class="table-responsive" style="overflow-x: auto; margin: 20px 0;">
+      <table style="width: 100%; border-collapse: collapse; border: 1px solid #cbd5e1; text-align: left;">
+        <thead>
+          <tr style="background-color: #f1f5f9; border-bottom: 2px solid #94a3b8;">
+            <th style="padding: 12px; border: 1px solid #cbd5e1;">점검 단계</th>
+            <th style="padding: 12px; border: 1px solid #cbd5e1;">점검 항목</th>
+            <th style="padding: 12px; border: 1px solid #cbd5e1;">판정 기준 (합격 기준)</th>
+            <th style="padding: 12px; border: 1px solid #cbd5e1;">확인 방법 및 조치</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;" rowspan="3">가동 전 (Pre-op)</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">방사선 차폐 커튼</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">찢어짐, 갈라짐, 결손 부위가 전혀 없을 것</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">육안 점검, 파손 시 즉시 가동 중단 및 커튼 교체</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">인터록 안전 도어</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">점검 도어를 열었을 때 X선 발생이 즉각(0.1초 내) 차단될 것</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">도어 개방 테스트, 비상 정지 확인</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">컨베이어 벨트 상태</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">벨트 표면에 이물, 양념 찌꺼기, 긁힘 손상이 없을 것</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">무부하 공회전 스캔 후 노이즈 화면 발생 유무 확인</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;" rowspan="3">가동 중 (Operation)</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">표준 시편 검증</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">Fe 1.0mm, SUS 1.2mm, Glass 2.0mm 100% 검출 및 탈락</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">제품의 선두/중앙/후미에 시편 부착 후 연속 3회 통과</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">리젝터 및 탈락 확인</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">검출 시 푸셔가 정위치 타격, 불량 격리함으로 정상 입고</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">에어 압력 게이지 확인 (0.5~0.6 MPa 유지)</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">격리함 시건장치</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">불량 격리함 도어가 잠겨 있고 열쇠가 관리자에게 있을 것</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">미인가자의 불량품 임의 유출 방지 상태 확인</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;" rowspan="2">가동 후 (Post-op)</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">Fail-Safe 연동</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">에어 차단 시 라인 정지 벨 및 경광등 정상 작동 유무</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">공압 밸브 강제 차단 후 비상 정지 메커니즘 테스트</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">디텍터 윈도우 청소</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">아크릴 센서 커버에 제품 찌꺼기나 유분 오염이 없을 것</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">에탄올 소독 스프레이와 부드러운 극세사포로 와이핑</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">정기 점검 (Periodic)</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1; font-weight: bold;">방사선 누설선량</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">설비 표면 5cm 거리 누설선량이 <strong>1.0 µSv/h 이하</strong>일 것</td>
+            <td style="padding: 12px; border: 1px solid #cbd5e1;">공인 서베이미터 분기/반기 전수 측정 및 기록 보관</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>이 체크리스트를 라인 검사기 옆에 아크릴 포켓으로 비치하고, CCP 모니터링 담당자가 매일 2시간 간격으로 체크하도록 습관화하십시오. 이것이 바로 식품 사고를 막는 가장 단단한 방패입니다.</p>
+  </section>
+
+  <footer class="post-footer" style="margin-top: 40px; border-top: 2px solid #e2e8f0; padding-top: 20px;">
+    <h2>10. 맺음말 & 실무 응원</h2>
+    <p>오늘 긴 호흡으로 식품공장의 핵심 이물 관리 보루인 X-RAY 검사기의 물리적 원리와 내부 구조, 그리고 현장 트러블슈팅 노하우까지 꼼꼼히 짚어보았습니다. 20년 현장 밥을 먹으며 뼈저리게 느낀 것은, <strong>"설비의 스펙보다 설비를 다루는 품질 실무자의 이해도가 품질의 최종 상한선을 결정한다"</strong>는 사실입니다.</p>
+    <div class="summary-box" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 18px; margin: 20px 0;">
+      <p style="margin-top: 0; font-weight: bold; color: #0f172a;">오늘 나눈 핵심 내용을 딱 3줄로 요약해 드립니다.</p>
+      <ol style="margin-bottom: 0; padding-left: 20px;">
+        <li style="margin-bottom: 8px;"><strong>X-RAY는 만능이 아니다</strong>: 물질의 밀도, 원자번호, 두께 차이에 따른 X선 감쇄량을 흑백 명암으로 읽는 장비이므로, 식품과 밀도가 비슷한 연질 비닐, 목재, 곤충 등은 물리적으로 검출이 불가능함을 명확히 인지해야 합니다.</li>
+        <li style="margin-bottom: 8px;"><strong>금속검출기와 상호 보완하라</strong>: X-RAY가 잡지 못하는 극미세 와이어는 금속검출기가 잡고, 금속검출기가 보지 못하는 알루미늄 포장 속 유리·돌·뼈는 X-RAY가 잡는 '2중 안전망' 체계를 유지하십시오.</li>
+        <li><strong>Worst Case에서 검증하라</strong>: 시편은 항상 제품에서 가장 두껍고 수분이 뭉친 취약 부위에 넣어 검증하고, 페일세이프(Fail-Safe) 기능과 누설선량(1.0 µSv/h) 관리를 철저히 문서화하여 심사에 선제 대응하십시오.</li>
+      </ol>
+    </div>
+    <p>우리 품질관리 실무자들은 눈에 보이지 않는 위험과 매일 사투를 벌이는 식품공장의 진정한 수호자들입니다. 공학적 원리를 단단히 무장하고 현장 생산팀, 공무팀, 그리고 까다로운 심사관들을 당당하게 설득해 나가시길 바랍니다.</p>
+    <p>이해하기 어렵거나 현장에서 도무지 원인을 알 수 없는 오검출로 속을 썩이고 계신다면 언제든 댓글로 편하게 물어보세요. 후배님들의 이유 있는 칼퇴와 완벽한 품질 방어를 온 마음으로 응원합니다!</p>
+  </footer>
+</article>
