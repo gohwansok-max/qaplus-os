@@ -1,0 +1,114 @@
+{
+  "story_id": "20261226212006927146-deee4d53",
+  "topic": "반응기 밀폐형 교반 탱크의 구조",
+  "story_angle": "junior-mistake",
+  "generation_mode": "claude_cli",
+  "renderer": "remotion",
+  "script_fingerprint": "ff0f47289d7bdc74c0a553da01bdedd2e0ee2e810b3452c85ffd3b8071f92808",
+  "official_sources": [],
+  "source_count": 0,
+  "infographic_id": 159,
+  "infographic_chars": 1558,
+  "fact_sheet_pack": "FS-2026-12-27",
+  "fact_sheet_seed": "반응기 밀폐형 교반 탱크의 구조",
+  "cited_facts": [
+    "F1",
+    "F3",
+    "F4"
+  ],
+  "script_prompt": "v2_fact_cited",
+  "generated_at": "2026-12-27T06:21:07+09:00",
+  "review_note": "게시 전 최신 고시 원문·사업장 유효성 평가·표현 적정성을 최종 확인하세요.",
+  "script": {
+    "badge": "QA+ 신입 실수노",
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "남의 점검표 1장, 우리 반응기에 그대로 써도 될까요?",
+        "kicker": "신입 QA 실수",
+        "headline": "남의 점검표\n그대로 쓴다?",
+        "sub": "반응기 점검표 1장",
+        "fact_ids": [
+          "F1"
+        ]
+      },
+      {
+        "type": "flow",
+        "narration": "우리 반응기를 위에서 아래로 짚어 봅니다. 교반모터, 감속기, 교반축, 임펠러, 하부 배출구 순서입니다.",
+        "title": "교반 탱크\n구조 짚기",
+        "steps": [
+          "교반모터",
+          "감속기",
+          "교반축",
+          "임펠러"
+        ],
+        "fact_ids": [
+          "F3"
+        ]
+      },
+      {
+        "type": "compare",
+        "narration": "점검표에는 파열판 칸이 있는데 탱크에는 파열판이 없고, 실제 있는 맨홀은 빠진 경우를 떠올려 보세요.",
+        "title": "점검표와\n실물 대조",
+        "bad": {
+          "label": "현장에서 흔한 실수",
+          "items": [
+            "타사 양식 그대로 복사",
+            "없는 파열판 칸 유지",
+            "있는 맨홀은 누락"
+          ]
+        },
+        "good": {
+          "label": "이렇게",
+          "items": [
+            "우리 탱크 실물부터 보기",
+            "없는 장치 칸 정리",
+            "빠진 장치 칸 추가"
+          ]
+        },
+        "fact_ids": [
+          "F1"
+        ]
+      },
+      {
+        "type": "checklist",
+        "narration": "사이트글라스, 온도센서, 압력계, 압력방출장치, 맨홀. 이 5곳을 실물과 점검표에서 하나씩 짝지으세요.",
+        "title": "실물과 짝지을\n5곳",
+        "items": [
+          "사이트글라스",
+          "온도센서",
+          "압력계",
+          "압력방출장치"
+        ],
+        "fact_ids": [
+          "F3"
+        ]
+      },
+      {
+        "type": "stat",
+        "narration": "알레르기 미표시 절임식품 회수 같은 보도참고가 나오면, 담당자 1명이 관리계획서 반영 여부를 봅니다.",
+        "label": "새 소식 반영 담당",
+        "value": "1명",
+        "caption": "관리계획서 반영 여부",
+        "note": "식약처 보도참고",
+        "fact_ids": [
+          "F1"
+        ]
+      },
+      {
+        "type": "outro",
+        "narration": "오늘은 점검표 1줄을 실물과 대조하세요. 검사명령 재지정 알림과 최신 고시, 사업장 기준도 확인해 주세요.",
+        "takeaway": "점검표 1줄\n실물과 대조",
+        "cta": "매일 무료 자료 · 큐에이플러스 오픈채팅",
+        "fact_ids": [
+          "F4"
+        ]
+      }
+    ],
+    "cited_facts": [
+      "F1",
+      "F3",
+      "F4"
+    ]
+  }
+}
