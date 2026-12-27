@@ -1,0 +1,96 @@
+{
+  "story_id": "20261227212000035857-f76c0494",
+  "topic": "pH메터 교정의 핵심 절차",
+  "story_angle": "field-troubleshooting",
+  "generation_mode": "claude_cli",
+  "renderer": "remotion",
+  "script_fingerprint": "aaac4547020110541aa2711d873efaaf83ec214580da7cc66099ceb47c93196d",
+  "official_sources": [],
+  "source_count": 0,
+  "infographic_id": 160,
+  "infographic_chars": 2097,
+  "fact_sheet_pack": "FS-2026-12-28",
+  "fact_sheet_seed": "pH메터 교정의 핵심 절차",
+  "cited_facts": [],
+  "script_prompt": "v1",
+  "generated_at": "2026-12-28T06:21:12+09:00",
+  "review_note": "게시 전 최신 고시 원문·사업장 유효성 평가·표현 적정성을 최종 확인하세요.",
+  "script": {
+    "badge": "pH 교정",
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "pH값이 자꾸 튄다고요? 장비 바꾸기 전에 잠깐만요.",
+        "kicker": "현장 트러블",
+        "headline": "pH값이 자꾸\n튄다면?",
+        "sub": "장비 교체 전에 확인할 현장 단서"
+      },
+      {
+        "type": "compare",
+        "narration": "먼저 완충용액입니다. 유효기간과 오염을 확인하고, 덜어 쓴 액은 원병에 다시 붓지 마세요.",
+        "title": "단서 ① 완충용액",
+        "bad": {
+          "label": "흔한 실수",
+          "items": [
+            "유효기간 확인 생략",
+            "쓴 액을 원병에 다시 붓기"
+          ]
+        },
+        "good": {
+          "label": "이렇게",
+          "items": [
+            "유효기간·오염 확인",
+            "깨끗한 비커에 덜어 쓰기"
+          ]
+        }
+      },
+      {
+        "type": "checklist",
+        "narration": "다음은 전극. 오염·파손·건조를 보고, 응답이 느리면 세척부터 검토하세요.",
+        "title": "단서 ② 전극 상태",
+        "items": [
+          "오염·파손·건조 여부",
+          "전용 보관액에 보관했는지",
+          "느린 응답은 세척부터 검토"
+        ]
+      },
+      {
+        "type": "stat",
+        "narration": "기울기, 쉽게 말하면 전극의 반응 감도입니다. 보통 95~105%를 보되 사내 기준이 우선이에요.",
+        "label": "전극 기울기(Slope)",
+        "value": "95~105%",
+        "caption": "일반적 범위, 사내 기준 우선",
+        "note": "QA+ pH메터 교정 인포그래픽"
+      },
+      {
+        "type": "flow",
+        "narration": "ATC, 쉽게 말하면 자동 온도보정 설정도 보세요. 그다음 pH 7.00, 4.01 순으로 다시 교정합니다.",
+        "title": "단서 ③ 설정 후 재교정",
+        "steps": [
+          "온도·ATC 설정 확인",
+          "전극 세척 후 pH 7.00",
+          "전극 세척 후 pH 4.01",
+          "필요 시 pH 10.01"
+        ]
+      },
+      {
+        "type": "checklist",
+        "narration": "교정 후엔 확인용 표준액으로 재현성을 보고, 표준액 로트와 결과, 수행자까지 기록하세요.",
+        "title": "교정 후 확인·기록",
+        "items": [
+          "확인용 표준액 재현성",
+          "측정값 안정성",
+          "일자·시간·표준액 Lot",
+          "교정 결과·수행자"
+        ]
+      },
+      {
+        "type": "outro",
+        "narration": "그래도 반복되면 전극 교체를 검토하세요. 기준은 기기사양, 사업장 기준, 최신 고시로 확인하세요.",
+        "takeaway": "장비 탓 전에 용액·전극·설정부터",
+        "cta": "매일 무료 자료 · 큐에이플러스 오픈채팅"
+      }
+    ],
+    "cited_facts": []
+  }
+}
