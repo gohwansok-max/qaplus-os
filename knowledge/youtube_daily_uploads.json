@@ -772,11 +772,14 @@
       "uploaded_at_kst": "2026-12-27T06:25:39+09:00"
     },
     "2026-12-28": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "52172805675",
+      "video_id": "TAKxZQOU5Jw",
+      "url": "https://youtube.com/shorts/TAKxZQOU5Jw",
       "topic": "pH메터 교정의 핵심 절차",
-      "reserved_at_kst": "2026-12-28T06:25:32+09:00"
+      "title": "[HACCP 실무] pH메터 교정의 핵심 절차 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-28T06:25:32+09:00"
     }
   }
 }
