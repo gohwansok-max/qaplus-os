@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-28",
+    "topic": "중량검출기의 구조와 원리",
+    "title": "[현장 실무] 중량검출기 원리와 구조 총정리: 로드셀 종류(스트레인 게이지 vs EMFR)부터 5대 노이즈 트러블슈팅까지",
+    "file": "outputs/2026/12/28/[블로그최종]_중량검출기의_구조와_원리.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "8207426873520333150",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
