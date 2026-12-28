@@ -1,0 +1,78 @@
+{
+  "pack_id": "FS-2026-12-29",
+  "collected_at_kst": "2026-12-29T06:32:04+09:00",
+  "theme": "벨리데이션과 캘리브레이션",
+  "seed_keyword": "벨리데이션과 캘리브레이션",
+  "items": [
+    {
+      "fact_id": "F1",
+      "kind": "report",
+      "title": "[보도참고] 카드뮴 초과 검출된 수입 데침 고사리 회수 조치",
+      "source_url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50636&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "doc_no": "",
+      "effective_date": "",
+      "quote": "[보도참고] 카드뮴 초과 검출된 수입 데침 고사리 회수 조치",
+      "numbers": [],
+      "why_it_matters": "식약처 보도자료의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
+      "check_point": "'[보도참고] 카드뮴 초과 검출된 수입 데침 고사리 ' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
+      "anonymize": false
+    },
+    {
+      "fact_id": "F2",
+      "kind": "report",
+      "title": "‘배달 치킨’도 영양성분 표시 대상에 포함됩니다",
+      "source_url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50635&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "doc_no": "",
+      "effective_date": "",
+      "quote": "‘배달 치킨’도 영양성분 표시 대상에 포함됩니다",
+      "numbers": [],
+      "why_it_matters": "식약처 보도자료의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
+      "check_point": "'‘배달 치킨’도 영양성분 표시 대상에 포함됩니다' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
+      "anonymize": false
+    },
+    {
+      "fact_id": "F3",
+      "kind": "report",
+      "title": "급식 자율영양표시, 더 쉽고 더 편리하게",
+      "source_url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50634&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "doc_no": "",
+      "effective_date": "",
+      "quote": "급식 자율영양표시, 더 쉽고 더 편리하게",
+      "numbers": [],
+      "why_it_matters": "식약처 보도자료의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
+      "check_point": "'급식 자율영양표시, 더 쉽고 더 편리하게' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
+      "anonymize": false
+    },
+    {
+      "fact_id": "F4",
+      "kind": "report",
+      "title": "[보도참고] 알레르기 유발물질 미표시 '절임식품' 회수 조치",
+      "source_url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50633&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "doc_no": "",
+      "effective_date": "",
+      "quote": "[보도참고] 알레르기 유발물질 미표시 '절임식품' 회수 조치",
+      "numbers": [],
+      "why_it_matters": "식약처 보도자료의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
+      "check_point": "'[보도참고] 알레르기 유발물질 미표시 '절임식품' ' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
+      "anonymize": false
+    },
+    {
+      "fact_id": "F5",
+      "kind": "report",
+      "title": "식약처, 2026 해외직구 화장품 구매검사 결과 발표",
+      "source_url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50629&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "doc_no": "",
+      "effective_date": "",
+      "quote": "식약처, 2026 해외직구 화장품 구매검사 결과 발표",
+      "numbers": [],
+      "why_it_matters": "식약처 보도자료의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
+      "check_point": "'식약처, 2026 해외직구 화장품 구매검사 결과 발' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
+      "anonymize": false
+    }
+  ],
+  "sources": {
+    "recall_api": false,
+    "recall_rows": 0,
+    "notice_rows": 7
+  }
+}
