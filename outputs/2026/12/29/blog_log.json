@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-29",
+    "topic": "날인기의 종류와 용도",
+    "title": "식품공장 날인기 종류 총정리: 재질별 선택 기준과 소비기한 번짐 방지법",
+    "file": "outputs/2026/12/29/[블로그최종]_날인기의_종류와_용도.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "5135875423629167241",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
