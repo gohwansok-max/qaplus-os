@@ -780,6 +780,13 @@
       "title": "[HACCP 실무] pH메터 교정의 핵심 절차 | 큐에이플러스",
       "privacy_status": "private",
       "uploaded_at_kst": "2026-12-28T06:25:32+09:00"
+    },
+    "2026-12-29": {
+      "status": "uploading",
+      "privacy_status": "private",
+      "run_id": "52387435161",
+      "topic": "벨리데이션과 캘리브레이션",
+      "reserved_at_kst": "2026-12-29T06:36:58+09:00"
     }
   }
 }
