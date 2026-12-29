@@ -792,11 +792,14 @@
       "uploaded_at_kst": "2026-12-29T06:36:58+09:00"
     },
     "2026-12-30": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "52615696846",
+      "video_id": "wZ5ggSkaqwA",
+      "url": "https://youtube.com/shorts/wZ5ggSkaqwA",
       "topic": "휴대용 pH메터의 구조와 원리",
-      "reserved_at_kst": "2026-12-30T06:25:06+09:00"
+      "title": "[HACCP 실무] 휴대용 pH메터의 구조와 원리 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-30T06:25:06+09:00"
     }
   }
 }
