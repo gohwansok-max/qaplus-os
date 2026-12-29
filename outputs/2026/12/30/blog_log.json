@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-30",
+    "topic": "HACCP 원스트라이크 아웃제",
+    "title": "HACCP 원스트라이크 아웃제 5대 기준과 불시평가 즉시 취소 현장 방어법",
+    "file": "outputs/2026/12/30/[블로그최종]_HACCP_원스트라이크_아웃제.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "2169289363794135368",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
