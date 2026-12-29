@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-28 21:36:52",
+  "last_run": "2026-12-29 21:25:01",
   "total_topics": 238,
   "infographic_dir": "G:\\내 드라이브\\02_유튜브_콘텐츠\\03_QA_플러스\\01) 오픈채팅방 무료 자료\\94_정기 발간 인포그래픽",
   "topics": [
@@ -1336,7 +1336,8 @@
       "filename": "162_QA+_휴대용 pH메터의 구조와 원리.png",
       "infographic_path": "G:\\내 드라이브\\02_유튜브_콘텐츠\\03_QA_플러스\\01) 오픈채팅방 무료 자료\\94_정기 발간 인포그래픽\\162_QA+_휴대용 pH메터의 구조와 원리.png",
       "drive_file_id": "1R6zTRTWGjdm7FhUnmCPrW5XUwl9Ki7KM",
-      "status": "pending"
+      "status": "completed",
+      "rendered_file": "outputs/videos/2026-12-30_휴대용_pH메터의_구조와_원리_hyperframes_shorts.mp4"
     },
     {
       "id": 163,
