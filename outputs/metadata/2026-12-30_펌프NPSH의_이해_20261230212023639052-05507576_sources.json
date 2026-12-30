@@ -1,0 +1,90 @@
+{
+  "story_id": "20261230212023639052-05507576",
+  "topic": "펌프NPSH의 이해",
+  "story_angle": "field-troubleshooting",
+  "generation_mode": "claude_cli",
+  "renderer": "remotion",
+  "script_fingerprint": "ac0f8aa4d1f860277a2520f880e51fe094d08267c98d5409dd6379d3ccea4a10",
+  "official_sources": [],
+  "source_count": 0,
+  "infographic_id": null,
+  "infographic_chars": 0,
+  "fact_sheet_pack": "FS-2026-12-31",
+  "fact_sheet_seed": "펌프NPSH의 이해",
+  "cited_facts": [],
+  "script_prompt": "v1",
+  "generated_at": "2026-12-31T06:21:51+09:00",
+  "review_note": "게시 전 최신 고시 원문·사업장 유효성 평가·표현 적정성을 최종 확인하세요.",
+  "script": {
+    "badge": "설비 실무",
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "펌프에서 자갈 소리가 나는데, 교체부터 하실 건가요?",
+        "kicker": "현장 트러블",
+        "headline": "펌프의 자갈 소리\n교체가 답일까?",
+        "sub": "반복된다면 흡입 조건부터"
+      },
+      {
+        "type": "flow",
+        "narration": "NPSH, 쉽게 말하면 액체가 끓지 않고 펌프에 들어갈 압력 여유입니다. 모자라 기포가 생겼다 터지면 캐비테이션입니다.",
+        "title": "NPSH와 캐비테이션",
+        "steps": [
+          "흡입부 압력 저하",
+          "액체 속 기포 발생",
+          "기포가 터짐",
+          "소음·진동·손상"
+        ]
+      },
+      {
+        "type": "checklist",
+        "narration": "먼저 흡입 쪽입니다. 거름망 막힘, 덜 열린 밸브, 낮아진 탱크 액위, 올라간 액온을 확인하세요.",
+        "title": "흡입 쪽 먼저 확인",
+        "items": [
+          "흡입 거름망(스트레이너) 막힘",
+          "흡입 밸브가 덜 열림",
+          "공급 탱크 액위 저하",
+          "이송액 온도 상승"
+        ]
+      },
+      {
+        "type": "compare",
+        "narration": "새 펌프를 달아도 원인이 남으면 재발할 수 있습니다. 공기 유입과 늘어난 유량도 제조사 성능곡선과 함께 확인하세요.",
+        "title": "교체 전에 갈리는 대응",
+        "bad": {
+          "label": "흔한 실수",
+          "items": [
+            "펌프부터 교체 요청",
+            "토출 압력만 확인"
+          ]
+        },
+        "good": {
+          "label": "이렇게",
+          "items": [
+            "발생 시 운전조건 기록",
+            "공기 유입·유량 증가 확인",
+            "제조사 성능곡선 대조"
+          ]
+        }
+      },
+      {
+        "type": "flow",
+        "narration": "QA라면 임펠러, 쉽게 말하면 펌프 날개도 보셔야 합니다. 패이거나 떨어져 나갔다면 금속 이물 영향까지 검토하세요.",
+        "title": "QA가 챙길 후속 확인",
+        "steps": [
+          "임펠러 손상 점검",
+          "금속 이물 영향 검토",
+          "해당 시간대 제품 확인",
+          "조치 기록·재발 감시"
+        ]
+      },
+      {
+        "type": "outro",
+        "narration": "교체 전에 흡입 조건부터 기록하세요. 판단은 제조사 자료와 사업장 기준, 최신 고시 원문으로 확인하시고요.",
+        "takeaway": "펌프 교체보다 흡입 조건 먼저",
+        "cta": "매일 무료 자료 · 큐에이플러스 오픈채팅"
+      }
+    ],
+    "cited_facts": []
+  }
+}

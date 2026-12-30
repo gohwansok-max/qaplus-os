@@ -1,0 +1,90 @@
+{
+  "pack_id": "FS-2026-12-31",
+  "collected_at_kst": "2026-12-31T06:19:44+09:00",
+  "theme": "펌프NPSH의 이해",
+  "seed_keyword": "펌프NPSH의 이해",
+  "items": [
+    {
+      "fact_id": "F1",
+      "kind": "notice",
+      "title": "나트륨·당류 저감 표시기준 일부개정고시(제2026-84호, 2026.12.14.)관련 적용대상 품목의 나트륨, 당류 평균값",
+      "source_url": "https://www.mfds.go.kr/brd/m_74/view.do?seq=45273&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "doc_no": "제2026-84호",
+      "effective_date": "2026-12-14",
+      "quote": "나트륨·당류 저감 표시기준 일부개정고시(제2026-84호, 2026.12.14.)관련 적용대상 품목의 나트륨, 당류 평균값",
+      "numbers": [
+        {
+          "label": "식약처 고시·입법예고",
+          "value": "84",
+          "unit": "호"
+        }
+      ],
+      "why_it_matters": "식약처 고시·입법예고의 이번 건은 제2026-84호와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
+      "check_point": "'나트륨·당류 저감 표시기준 일부개정고시(제2026-' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
+      "anonymize": false
+    },
+    {
+      "fact_id": "F2",
+      "kind": "report",
+      "title": "12월 31일, GMO 완전표시제 시행",
+      "source_url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50639&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "doc_no": "",
+      "effective_date": "",
+      "quote": "12월 31일, GMO 완전표시제 시행",
+      "numbers": [
+        {
+          "label": "식약처 보도자료",
+          "value": "31",
+          "unit": "일"
+        }
+      ],
+      "why_it_matters": "식약처 보도자료의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
+      "check_point": "'12월 31일, GMO 완전표시제 시행' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
+      "anonymize": false
+    },
+    {
+      "fact_id": "F3",
+      "kind": "report",
+      "title": "해썹인증원, UAE 할랄인증기관으로 인정",
+      "source_url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50638&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "doc_no": "",
+      "effective_date": "",
+      "quote": "해썹인증원, UAE 할랄인증기관으로 인정",
+      "numbers": [],
+      "why_it_matters": "식약처 보도자료의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
+      "check_point": "'해썹인증원, UAE 할랄인증기관으로 인정' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
+      "anonymize": false
+    },
+    {
+      "fact_id": "F4",
+      "kind": "report",
+      "title": "[보도참고] ‘덜 짠’, ‘덜 단’ 표시, 이렇게 해보세요",
+      "source_url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50637&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "doc_no": "",
+      "effective_date": "",
+      "quote": "[보도참고] ‘덜 짠’, ‘덜 단’ 표시, 이렇게 해보세요",
+      "numbers": [],
+      "why_it_matters": "식약처 보도자료의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
+      "check_point": "'[보도참고] ‘덜 짠’, ‘덜 단’ 표시, 이렇게 ' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
+      "anonymize": false
+    },
+    {
+      "fact_id": "F5",
+      "kind": "report",
+      "title": "[보도참고] 카드뮴 초과 검출된 수입 데침 고사리 회수 조치",
+      "source_url": "https://www.mfds.go.kr/brd/m_99/view.do?seq=50636&srchFr=&srchTo=&srchWord=&srchTp=&itm_seq_1=0&itm_seq_2=0&multi_itm_seq=0&company_cd=&company_nm=&page=1",
+      "doc_no": "",
+      "effective_date": "",
+      "quote": "[보도참고] 카드뮴 초과 검출된 수입 데침 고사리 회수 조치",
+      "numbers": [],
+      "why_it_matters": "식약처 보도자료의 이번 건은 개정 고시와 연결됩니다. 현장 기준서·표시·검사 항목 중 바뀐 부분만 골라 이번 주에 반영해야 합니다.",
+      "check_point": "'[보도참고] 카드뮴 초과 검출된 수입 데침 고사리 ' 관련 항목이 우리 사업장 관리계획서·표시 도안에 이미 반영됐는지 담당자 1명을 지정해 오늘 확인하세요.",
+      "anonymize": false
+    }
+  ],
+  "sources": {
+    "recall_api": false,
+    "recall_rows": 0,
+    "notice_rows": 7
+  }
+}
