@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-31",
+    "topic": "복합원재료 표시 이렇게 판단하세요",
+    "title": "식품 라벨 복합원재료 표시 가이드: 5% 미만 룰과 예외 규정 실무 총정리",
+    "file": "outputs/2026/12/31/[블로그최종]_복합원재료_표시_이렇게_판단하세요.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "3523678447013237478",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
