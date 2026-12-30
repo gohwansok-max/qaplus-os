@@ -802,11 +802,14 @@
       "uploaded_at_kst": "2026-12-30T06:25:06+09:00"
     },
     "2026-12-31": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "52841764441",
+      "video_id": "Fssq7VKFRLo",
+      "url": "https://youtube.com/shorts/Fssq7VKFRLo",
       "topic": "펌프NPSH의 이해",
-      "reserved_at_kst": "2026-12-31T06:26:27+09:00"
+      "title": "[HACCP 실무] 펌프NPSH의 이해 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2026-12-31T06:26:27+09:00"
     }
   }
 }
