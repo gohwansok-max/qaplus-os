@@ -810,6 +810,13 @@
       "title": "[HACCP 실무] 펌프NPSH의 이해 | 큐에이플러스",
       "privacy_status": "private",
       "uploaded_at_kst": "2026-12-31T06:26:27+09:00"
+    },
+    "2027-01-01": {
+      "status": "uploading",
+      "privacy_status": "private",
+      "run_id": "53039727410",
+      "topic": "젤라틴과 펙틴",
+      "reserved_at_kst": "2027-01-01T06:29:21+09:00"
     }
   }
 }
