@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2027-01-01",
+    "topic": "QC없는 QA는 근거 없는 서류입니다",
+    "title": "서류만 만드는 QA는 가짜다: 검사·판정 체인(QCM)과 품질표준화(SQM) 연결법",
+    "file": "outputs/2027/01/01/[블로그최종]_QC없는_QA는_근거_없는_서류입니다.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "6716897190339808353",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
