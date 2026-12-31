@@ -812,11 +812,14 @@
       "uploaded_at_kst": "2026-12-31T06:26:27+09:00"
     },
     "2027-01-01": {
-      "status": "uploading",
-      "privacy_status": "private",
+      "status": "uploaded",
       "run_id": "53039727410",
+      "video_id": "amIohXjYjjs",
+      "url": "https://youtube.com/shorts/amIohXjYjjs",
       "topic": "젤라틴과 펙틴",
-      "reserved_at_kst": "2027-01-01T06:29:21+09:00"
+      "title": "[HACCP 실무] 젤라틴과 펙틴 | 큐에이플러스",
+      "privacy_status": "private",
+      "uploaded_at_kst": "2027-01-01T06:29:21+09:00"
     }
   }
 }
