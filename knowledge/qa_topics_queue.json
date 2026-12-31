@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-30 21:26:22",
+  "last_run": "2026-12-31 21:29:16",
   "total_topics": 238,
   "infographic_dir": "G:\\내 드라이브\\02_유튜브_콘텐츠\\03_QA_플러스\\01) 오픈채팅방 무료 자료\\94_정기 발간 인포그래픽",
   "topics": [
@@ -1354,7 +1354,8 @@
       "filename": "164_QA+_젤라틴과 펙틴.png",
       "infographic_path": "G:\\내 드라이브\\02_유튜브_콘텐츠\\03_QA_플러스\\01) 오픈채팅방 무료 자료\\94_정기 발간 인포그래픽\\164_QA+_젤라틴과 펙틴.png",
       "drive_file_id": "1evj1owxM2JQBob4a7K2qK2riAdAeaC7C",
-      "status": "pending"
+      "status": "completed",
+      "rendered_file": "outputs/videos/2027-01-01_젤라틴과_펙틴_hyperframes_shorts.mp4"
     },
     {
       "id": 165,
