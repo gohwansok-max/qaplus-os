@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2027-01-02",
+    "topic": "QA QC 업무 백과사전",
+    "title": "식품 QA QC 업무 백과사전: 역할 차이부터 SQM·QCM 실무 트러블슈팅 가이드",
+    "file": "outputs/2027/01/02/[블로그최종]_QA_QC_업무_백과사전.html",
+    "status": "blogger_임시저장",
+    "blogger_url": "https://qaplus-haccp.blogspot.com/",
+    "blogger_post_id": "1397290445635101505",
+    "validation": {
+      "image_count": 1,
+      "internal_code_count": 0,
+      "passed": true
+    },
+    "llm_providers": {
+      "research": "Gemini(gemini-3.8-flash)",
+      "writer": "Gemini(gemini-3.8-flash)",
+      "image_prompt": "realistic-cover-only",
+      "editor": "Gemini(gemini-3.8-flash)"
+    }
+  }
+]
