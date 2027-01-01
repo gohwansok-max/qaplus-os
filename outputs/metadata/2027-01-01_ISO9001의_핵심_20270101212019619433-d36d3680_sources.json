@@ -1,0 +1,123 @@
+{
+  "story_id": "20270101212019619433-d36d3680",
+  "topic": "ISO9001의 핵심",
+  "story_angle": "audit-defense",
+  "generation_mode": "claude_cli",
+  "renderer": "remotion",
+  "script_fingerprint": "f7bb4cd68503b458e6201b80bf61845c289b24a82cd55370e868ef0e992652c9",
+  "official_sources": [],
+  "source_count": 0,
+  "infographic_id": 165,
+  "infographic_chars": 1176,
+  "fact_sheet_pack": "FS-2027-01-02",
+  "fact_sheet_seed": "ISO9001의 핵심",
+  "cited_facts": [
+    "F1",
+    "F2",
+    "F5"
+  ],
+  "script_prompt": "v2_fact_cited",
+  "generated_at": "2027-01-02T06:20:58+09:00",
+  "review_note": "게시 전 최신 고시 원문·사업장 유효성 평가·표현 적정성을 최종 확인하세요.",
+  "script": {
+    "badge": "심사 근거 대비",
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "심사에서 제2026-84호처럼 근거를 대실 수 있나요?",
+        "kicker": "ISO9001 심사 대",
+        "headline": "근거가 뭐죠?\n바로 답하기",
+        "sub": "예시: 제2026-84호",
+        "fact_ids": [
+          "F1"
+        ]
+      },
+      {
+        "type": "stat",
+        "narration": "답은 이렇게 나옵니다. 나트륨·당류 저감 표시기준 일부개정고시, 제2026-84호입니다.",
+        "label": "근거는 번호까지",
+        "value": "제2026-84호",
+        "caption": "고시명 + 번호 + 날짜",
+        "note": "식품의약품안전처",
+        "fact_ids": [
+          "F1"
+        ]
+      },
+      {
+        "type": "compare",
+        "narration": "일지 근거 칸에 '식약처 자료'라고만 적힌 장면, 심사 때 어느 문서인지 다시 찾게 됩니다.",
+        "title": "근거 칸 쓰는 법",
+        "bad": {
+          "label": "현장에서 흔한 실수",
+          "items": [
+            "'식약처 자료'만 기재",
+            "고시 번호 칸 공란"
+          ]
+        },
+        "good": {
+          "label": "이렇게",
+          "items": [
+            "고시명 전체 기재",
+            "제2026-84호",
+            "날짜 2026.12.14"
+          ]
+        },
+        "fact_ids": [
+          "F1"
+        ]
+      },
+      {
+        "type": "stat",
+        "narration": "'12월 31일, GMO 완전표시제 시행'은 보도자료 제목입니다. 고시 번호는 따로 찾습니다.",
+        "label": "제목은 근거 번호가 아님",
+        "value": "12월 31일",
+        "caption": "GMO 완전표시제 시행\n고시 번호는 별도 추적",
+        "note": "식약처 보도자료",
+        "fact_ids": [
+          "F2"
+        ]
+      },
+      {
+        "type": "flow",
+        "narration": "순서는 4단계. 기준값을 찾고 고시명, 번호, 날짜를 적은 뒤 반영 여부를 대조합니다.",
+        "title": "근거 추적\n4단계",
+        "steps": [
+          "기록의 기준값 찾기",
+          "근거 고시명 적기",
+          "번호·날짜 적기",
+          "관리계획서 반영 대조"
+        ],
+        "fact_ids": [
+          "F1"
+        ]
+      },
+      {
+        "type": "checklist",
+        "narration": "'덜 짠', '덜 단' 표시 품목은 보도참고 자료와 도안을 나란히 대조합니다.",
+        "title": "표시 품목이라면",
+        "items": [
+          "'덜 짠'·'덜 단' 문구 찾기",
+          "보도참고 자료 열기",
+          "표시 도안과 나란히 대조"
+        ],
+        "fact_ids": [
+          "F5"
+        ]
+      },
+      {
+        "type": "outro",
+        "narration": "오늘 기록 1건에 고시명·번호·날짜 3칸을 채우고, 최신 고시와 사업장 기준을 확인하세요.",
+        "takeaway": "☐ 기록 1건에\n근거 3칸 채우기",
+        "cta": "매일 무료 자료 · 큐에이플러스 오픈채팅",
+        "fact_ids": [
+          "F1"
+        ]
+      }
+    ],
+    "cited_facts": [
+      "F1",
+      "F2",
+      "F5"
+    ]
+  }
+}
